@@ -513,6 +513,34 @@ def write(path, text):
     return f
 
 
+def team_plan(staff):
+    """content/team_plan.json(대표가 확정한 직원 주제표) → dist/team-plan.json. 직원 PC가 발행 전에 읽어
+    '오늘 주제가 내 담당인지' 확인한다. 같은 사람·같은 날 2개, 같은 제목 2개, 없는 직원·분야는 빌드 실패."""
+    src = CONTENT / "team_plan.json"
+    if not src.exists():
+        return 0
+    d = json.loads(src.read_text(encoding="utf-8"))
+    slugs = {x["slug"] for x in staff}
+    seen, titles = set(), set()
+    for t in d["items"]:
+        for k in ("date", "slug", "cat", "category", "title", "status"):
+            if not t.get(k):
+                raise SystemExit(f"team_plan: {k} 없음 → {t}")
+        if t["slug"] not in slugs:
+            raise SystemExit(f"team_plan: 활성 직원이 아님 → {t['slug']}")
+        if t["cat"] not in ("place", "smartstore", "medical", "geo"):
+            raise SystemExit(f"team_plan: 분야 키 오류 → {t}")
+        key = (t["slug"], t["date"])
+        norm = re.sub(r"[\s\[\]·/,.?—-]|교체", "", t["title"])
+        if key in seen or norm in titles:
+            raise SystemExit(f"team_plan: 중복 → {t['slug']} {t['date']} {t['title']}")
+        seen.add(key); titles.add(norm)
+    out = {k: v for k, v in d.items() if not k.startswith("_")}
+    out["items"] = sorted(d["items"], key=lambda t: (t["date"], t["slug"]))
+    (DIST / "team-plan.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return len(out["items"])
+
+
 def main():
     posts = [load(p) for p in sorted((CONTENT / "insights").glob("*.md"))]
     posts = [p for p in posts if not p.get("draft")]
@@ -552,7 +580,8 @@ def main():
                 lambda m: m.group(1) + latest + m.group(2), s, flags=re.S)
     if s2 != s:
         idx.write_text(s2, encoding="utf-8", newline="\n")
-    print(f"칼럼 {len(posts)}편, 일반 페이지 {len(pages)}개, 사이트맵 {len(urls)}개 주소")
+    n_plan = team_plan(staff)
+    print(f"칼럼 {len(posts)}편, 일반 페이지 {len(pages)}개, 사이트맵 {len(urls)}개 주소, 팀 주제표 {n_plan}개")
 
 
 if __name__ == "__main__":
