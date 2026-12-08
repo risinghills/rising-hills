@@ -299,7 +299,8 @@ def tistory_section(tposts, cat_key=None, limit=6, title="티스토리 칼럼 �
     return f'<section class="related tistory-posts"><h2>{e(title)}</h2><div class="card-grid">{cards}</div>{more}</section>'
 
 
-FIELD_NAME = {"place": "플레이스·자영업 마케팅", "smartstore": "스마트스토어 마케팅", "medical_geo": "병의원·GEO 마케팅"}
+FIELD_NAME = {"place": "플레이스·자영업 마케팅", "smartstore": "스마트스토어 마케팅", "medical_geo": "병의원·GEO 마케팅",
+              "all": "플레이스·스마트스토어·병의원·GEO 마케팅"}
 
 
 def load_team():

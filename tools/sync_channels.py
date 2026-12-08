@@ -23,7 +23,8 @@ COMPANY = CONTENT / "company_posts.json"
 TEAM = CONTENT / "team_posts.json"
 KST = datetime.timezone(datetime.timedelta(hours=9))
 CAT_KEY = {"플레이스 마케팅": "place", "스마트스토어 마케팅": "smartstore", "병의원 마케팅": "medical", "GEO·AI 검색 마케팅": "geo"}
-FIELD_CATS = {"place": {"place"}, "smartstore": {"smartstore"}, "medical_geo": {"medical", "geo"}}
+FIELD_CATS = {"place": {"place"}, "smartstore": {"smartstore"}, "medical_geo": {"medical", "geo"},
+              "all": {"place", "smartstore", "medical", "geo"}}
 FORBIDDEN = re.compile(r"(순위\s*보장|1위\s*보장|100\s*%|무조건|완벽\s*보장|부작용\s*없)")
 UA = {"User-Agent": "Mozilla/5.0 (risinghills site build)"}
 
