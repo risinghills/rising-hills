@@ -176,3 +176,7 @@ a { color: inherit; }
 .more-link { margin: 14px 0 0; font-size: 15px; font-weight: 700; }
 .more-link a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); }
 .list-wrap .tistory-posts { max-width: none; }
+
+/* 팀 소개: 본부 이름 줄 */
+.team-dept { margin: 10px 0 2px; font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
+.article .team-dept { margin: 8px 0 0; font-size: 18px; }

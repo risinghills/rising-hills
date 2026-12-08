@@ -337,6 +337,20 @@ def team_section(team_posts, cat_key=None, limit=6, title="라이징힐즈 팀 �
     return f'<section class="related team-posts"><h2>{e(title)}</h2><div class="card-grid">{"".join(team_card(t) for t in items)}</div>{more}</section>'
 
 
+def role_of(x):
+    """'브랜드전략 본부 총괄' 처럼 본부+직함(본부가 없으면 직함만)."""
+    return " ".join(v for v in (x.get("dept", ""), x.get("title", "")) if v)
+
+
+def name_lines(x):
+    """(윗줄, 아랫줄) = ('라이징힐즈 브랜드전략 본부', '총괄 최훈희 ㅣ Choi Hun Hee')"""
+    top = f"라이징힐즈 {x['dept']}" if x.get("dept") else "라이징힐즈"
+    bottom = " ".join(v for v in (x.get("title", ""), x["name"]) if v)
+    if x.get("name_en"):
+        bottom += f" ㅣ {x['name_en']}"
+    return top, bottom
+
+
 def person_id(x):
     return f"{SITE}/team/{x['slug']}/#person"
 
@@ -353,15 +367,18 @@ def team_pages(staff, team_posts):
     for x in staff:
         mine = [t for t in team_posts if t["slug"] == x["slug"]]
         same = [u for u in (x.get("tistory"), x.get("brunch")) if u]
-        person = {"@type": "Person", "@id": person_id(x), "name": x["name"], "jobTitle": x.get("title", ""),
+        person = {"@type": "Person", "@id": person_id(x), "name": x["name"], "jobTitle": role_of(x),
                   "worksFor": {"@id": ORG_ID}, "url": f"{SITE}/team/{x['slug']}/", "sameAs": same,
                   "knowsAbout": [FIELD_NAME.get(x.get("field"), "")]}
+        if x.get("name_en"):
+            person["alternateName"] = x["name_en"]
         people.append(person)
         path = f"/team/{x['slug']}/"
         items = [("홈", "/"), ("팀", "/team/"), (x["name"], path)]
         ld = [{"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + path, "mainEntity": person},
               breadcrumb_ld(items)]
-        name_line = f"라이징힐즈 {x.get('title', '')} {x['name']}".replace("  ", " ")
+        top, bottom = name_lines(x)
+        name_line = f"라이징힐즈 {role_of(x)} {x['name']}".replace("  ", " ")
         links = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(lbl)}</a></li>' for lbl, u in (("티스토리", x.get("tistory")), ("브런치", x.get("brunch"))) if u)
         cards = "".join(team_card(t) for t in mine[:12]) or '<p class="empty">곧 첫 글이 올라옵니다.</p>'
         desc = f"{name_line} — {FIELD_NAME.get(x.get('field'), '')} 담당. {x.get('bio', '')}".strip()
@@ -370,7 +387,8 @@ def team_pages(staff, team_posts):
       {crumbs_html(items)}
       <article class="article">
         <p class="kicker">RISING HILLS TEAM</p>
-        <h1>{e(name_line)}</h1>
+        <p class="team-dept">{e(top)}</p>
+        <h1>{e(bottom)}</h1>
         <p class="lead">{e(FIELD_NAME.get(x.get('field'), ''))} 담당 · 라이징힐즈 소속 직원입니다. {e(x.get('bio', ''))}</p>
         <div class="prose"><p>아래 글은 작성자가 본인 블로그에 쓴 칼럼입니다. 글에서 소개하는 서비스는 작성자가 소속된 라이징힐즈의 서비스입니다.</p><ul>{links}</ul></div>
       </article>
@@ -385,7 +403,8 @@ def team_pages(staff, team_posts):
            "publisher": {"@id": ORG_ID}, "hasPart": [{"@id": person_id(x)} for x in staff]}, breadcrumb_ld(items)]
     rows = "".join(f"""<a class="card" href="/team/{e(x['slug'])}/">
   <span class="card-cat">{e(FIELD_NAME.get(x.get('field'), 'TEAM'))}</span>
-  <h3>라이징힐즈 {e(x.get('title', ''))} {e(x['name'])}</h3>
+  <p class="team-dept">{e(name_lines(x)[0])}</p>
+  <h3>{e(name_lines(x)[1])}</h3>
   <p>{e(x.get('bio', ''))}</p>
 </a>""" for x in staff)
     desc = "라이징힐즈 대표 김수민과 함께 네이버 플레이스·스마트스토어·병의원·GEO 마케팅을 맡는 팀 구성원과 칼럼을 소개합니다."

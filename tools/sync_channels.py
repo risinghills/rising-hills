@@ -90,7 +90,6 @@ def check_public(url, staff):
         return None, f"공개 화면 읽기 실패: {ex.code}"
     except Exception as ex:
         return None, f"공개 화면 읽기 실패: {str(ex)[:60]}"
-    author = f"라이징힐즈 {staff.get('title', '')} {staff['name']}".replace("  ", " ")
     i = x.find("RH_STAFF_DISCLOSURE")
     a = x.find('id="article-view"')
     b = x.find("RH_AUTHOR_CTA_START")
@@ -98,7 +97,8 @@ def check_public(url, staff):
     catm = re.search(r'<p class="category">(.*?)</p>', x, re.S)
     cat = CAT_KEY.get(text_of(catm.group(1)) if catm else "")
     reasons = []
-    if i < 0 or author not in x[i:i + 1500]:
+    disc = x[i:i + 1500] if i >= 0 else ""
+    if i < 0 or "라이징힐즈" not in disc or staff["name"] not in disc:
         reasons.append("소속 표시 없음")
     if b < 0 or staff["name"] not in x[b:b + 4000]:
         reasons.append("작성자 상자 없음")
