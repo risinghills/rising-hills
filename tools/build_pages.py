@@ -203,7 +203,7 @@ def faq_html(faq):
     return f'<section class="faq-block"><h2 id="faq">자주 묻는 질문</h2>{items}</section>'
 
 
-def article_page(a, all_posts):
+def article_page(a, all_posts, tposts=()):
     cat = CATS[a["category"]]
     path = f"/insights/{a['slug']}/"
     items = [("홈", "/"), ("칼럼", "/insights/"), (a["title"], path)]
@@ -256,6 +256,7 @@ def article_page(a, all_posts):
       </article>
       {cta_box(a['category'])}
       {rel_html}
+      {tistory_section(tposts, a['category'], 3, "같은 분야 티스토리 칼럼")}
     </main>
 """
     out += FOOTER
@@ -274,7 +275,30 @@ def card(p):
 </a>"""
 
 
-def list_page(posts, cat_key=None):
+def load_tistory():
+    f = CONTENT / "tistory_posts.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    except Exception:
+        return []
+
+
+def tistory_section(tposts, cat_key=None, limit=6, title="티스토리 칼럼 최신 글"):
+    """티스토리 개별 글로 가는 일반 HTML 링크(본문 복제 없음)."""
+    items = [t for t in tposts if not cat_key or t["category"] == cat_key][:limit]
+    if not items:
+        return ""
+    cards = "".join(f"""<a class="card" href="{e(t['url'])}" rel="noopener">
+  <span class="card-cat">{CATS[t['category']]['short']} · TISTORY</span>
+  <h3>{e(t['title'])}</h3>
+  <p>{e(t['description'])}</p>
+  <span class="card-date">{fmt_date(t['date']) if t.get('date') else ''}</span>
+</a>""" for t in items)
+    more = '<p class="more-link"><a href="https://risinghills.tistory.com/" rel="noopener">티스토리 칼럼 전체 보기 →</a></p>'
+    return f'<section class="related tistory-posts"><h2>{e(title)}</h2><div class="card-grid">{cards}</div>{more}</section>'
+
+
+def list_page(posts, cat_key=None, tposts=()):
     if cat_key:
         cat = CATS[cat_key]
         path = f"/insights/topic/{cat_key}/"
@@ -316,6 +340,7 @@ def list_page(posts, cat_key=None):
       </section>
       <nav class="chips" aria-label="분야">{''.join(chips)}</nav>
       <div class="card-grid" id="post-list">{cards}</div>
+      {tistory_section(tposts, cat_key)}
       {cta_box(cat_key)}
     </main>
     <script>
@@ -386,6 +411,7 @@ def write(path, text):
 def main():
     posts = [load(p) for p in sorted((CONTENT / "insights").glob("*.md"))]
     posts = [p for p in posts if not p.get("draft")]
+    tposts = load_tistory()
     for p in posts:
         assert p["category"] in CATS, p["_src"]
     posts.sort(key=lambda p: (iso(p["date"]), p["slug"]), reverse=True)
@@ -393,9 +419,9 @@ def main():
 
     urls = [("/", dt.date.today().isoformat())]
     for p in posts:
-        write(f"/insights/{p['slug']}/", article_page(p, posts))
+        write(f"/insights/{p['slug']}/", article_page(p, posts, tposts))
         urls.append((f"/insights/{p['slug']}/", iso(p.get("updated", p["date"]))))
-    write("/insights/", list_page(posts))
+    write("/insights/", list_page(posts, tposts=tposts))
     urls.append(("/insights/", dt.date.today().isoformat()))
     for pg in pages:
         write(pg["path"], plain_page(pg, posts))
