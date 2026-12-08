@@ -1,7 +1,7 @@
 {
  "_설명": "대표가 확정한 직원 주제표(대표 PC만 수정). 직원 PC는 발행 전에 https://www.risinghills.co.kr/team-plan.json 을 읽어 오늘 주제가 자기 slug 담당인지 확인한다.",
- "version": "2026-12-08",
- "rule": "표에 내 slug 로 있는 주제만 발행. 다른 직원 주제와 질문·결론이 같으면 먼저 표에 있던 쪽이 가진다. [교체]는 새로 배정된 주제 표시(발행 제목에서는 뺀다).",
+ "version": "2026-12-08b",
+ "rule": "표에 내 slug 로 있는 주제만 발행. 다른 직원 주제와 질문·결론이 같으면 먼저 표에 있던 쪽이 가진다. [교체]는 새로 배정된 주제 표시(발행 제목에서는 뺀다). 12/08 밤: 유경열·류제성은 대표 지시로 첫 글을 오늘 발행하고 이후 주제를 하루씩 당김.",
  "staff": {
   "risinghills1": "브랜드전략 본부 총괄 최훈희",
   "rising-hills": "퍼포먼스마케팅 본부 총괄 류제성",
@@ -135,7 +135,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-09",
+   "date": "2026-12-08",
    "slug": "risinghills0221",
    "cat": "place",
    "category": "플레이스 마케팅",
@@ -144,7 +144,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-10",
+   "date": "2026-12-09",
    "slug": "risinghills0221",
    "cat": "smartstore",
    "category": "스마트스토어 마케팅",
@@ -153,7 +153,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "slug": "risinghills0221",
    "cat": "medical",
    "category": "병의원 마케팅",
@@ -162,7 +162,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-12",
+   "date": "2026-12-11",
    "slug": "risinghills0221",
    "cat": "geo",
    "category": "GEO·AI 검색 마케팅",
@@ -171,7 +171,7 @@
    "note": "이전 URL 연결은 류제성 12/12 담당"
   },
   {
-   "date": "2026-12-13",
+   "date": "2026-12-12",
    "slug": "risinghills0221",
    "cat": "place",
    "category": "플레이스 마케팅",
@@ -180,7 +180,7 @@
    "note": "휴무일 예약 점검은 류제성 12/09 담당"
   },
   {
-   "date": "2026-12-14",
+   "date": "2026-12-13",
    "slug": "risinghills0221",
    "cat": "smartstore",
    "category": "스마트스토어 마케팅",
@@ -189,7 +189,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-15",
+   "date": "2026-12-14",
    "slug": "risinghills0221",
    "cat": "medical",
    "category": "병의원 마케팅",
@@ -198,7 +198,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-16",
+   "date": "2026-12-15",
    "slug": "risinghills0221",
    "cat": "geo",
    "category": "GEO·AI 검색 마케팅",
@@ -207,7 +207,7 @@
    "note": "회사 11/26 등록·수정 기록 글과 결과물 구분"
   },
   {
-   "date": "2026-12-17",
+   "date": "2026-12-16",
    "slug": "risinghills0221",
    "cat": "place",
    "category": "플레이스 마케팅",
@@ -216,7 +216,7 @@
    "note": "답글 쓰기·신고 일반론은 최훈희 12/08 글에 있음"
   },
   {
-   "date": "2026-12-18",
+   "date": "2026-12-17",
    "slug": "risinghills0221",
    "cat": "smartstore",
    "category": "스마트스토어 마케팅",
@@ -225,7 +225,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-19",
+   "date": "2026-12-18",
    "slug": "risinghills0221",
    "cat": "medical",
    "category": "병의원 마케팅",
@@ -234,7 +234,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-20",
+   "date": "2026-12-19",
    "slug": "risinghills0221",
    "cat": "geo",
    "category": "GEO·AI 검색 마케팅",
@@ -243,7 +243,7 @@
    "note": "구글 공식 현지화 버전 안내 근거. 회사 10/29 질문→답변 글과 구분. 미리보기 문단 제외는 류제성 12/20 담당"
   },
   {
-   "date": "2026-12-21",
+   "date": "2026-12-20",
    "slug": "risinghills0221",
    "cat": "place",
    "category": "플레이스 마케팅",
@@ -252,7 +252,7 @@
    "note": "출입구 차이를 곧 오류로 전제하지 말 것. 이전 업체 잔존은 류제성 12/17, 주차장 입구는 류제성 12/13, 주소 변경은 최훈희 12/20 담당"
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-21",
    "slug": "risinghills0221",
    "cat": "smartstore",
    "category": "스마트스토어 마케팅",
@@ -261,7 +261,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-09",
+   "date": "2026-12-08",
    "slug": "rising-hills",
    "cat": "place",
    "category": "플레이스 마케팅",
@@ -270,7 +270,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-10",
+   "date": "2026-12-09",
    "slug": "rising-hills",
    "cat": "smartstore",
    "category": "스마트스토어 마케팅",
@@ -279,7 +279,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-11",
+   "date": "2026-12-10",
    "slug": "rising-hills",
    "cat": "medical",
    "category": "병의원 마케팅",
@@ -288,7 +288,7 @@
    "note": "병의원 플레이스 가격정보 노출 종료(네이버 공지 698) 근거. 심의 유효기간은 유경열 12/11 담당"
   },
   {
-   "date": "2026-12-12",
+   "date": "2026-12-11",
    "slug": "rising-hills",
    "cat": "geo",
    "category": "GEO·AI 검색 마케팅",
@@ -297,7 +297,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-13",
+   "date": "2026-12-12",
    "slug": "rising-hills",
    "cat": "place",
    "category": "플레이스 마케팅",
@@ -306,7 +306,7 @@
    "note": "주인 권한 넘기기는 유경열 12/09 담당"
   },
   {
-   "date": "2026-12-14",
+   "date": "2026-12-13",
    "slug": "rising-hills",
    "cat": "smartstore",
    "category": "스마트스토어 마케팅",
@@ -315,7 +315,7 @@
    "note": "물류 연동 오류로 좁힘(회사 11/01 옵션·재고 글과 구분). 판매중지·전시중지는 유경열 12/14 담당"
   },
   {
-   "date": "2026-12-15",
+   "date": "2026-12-14",
    "slug": "rising-hills",
    "cat": "medical",
    "category": "병의원 마케팅",
@@ -324,7 +324,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-16",
+   "date": "2026-12-15",
    "slug": "rising-hills",
    "cat": "geo",
    "category": "GEO·AI 검색 마케팅",
@@ -333,7 +333,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-17",
+   "date": "2026-12-16",
    "slug": "rising-hills",
    "cat": "place",
    "category": "플레이스 마케팅",
@@ -342,7 +342,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-18",
+   "date": "2026-12-17",
    "slug": "rising-hills",
    "cat": "smartstore",
    "category": "스마트스토어 마케팅",
@@ -351,7 +351,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-19",
+   "date": "2026-12-18",
    "slug": "rising-hills",
    "cat": "medical",
    "category": "병의원 마케팅",
@@ -360,7 +360,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-20",
+   "date": "2026-12-19",
    "slug": "rising-hills",
    "cat": "geo",
    "category": "GEO·AI 검색 마케팅",
@@ -369,7 +369,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-21",
+   "date": "2026-12-20",
    "slug": "rising-hills",
    "cat": "place",
    "category": "플레이스 마케팅",
@@ -378,7 +378,7 @@
    "note": ""
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-21",
    "slug": "rising-hills",
    "cat": "smartstore",
    "category": "스마트스토어 마케팅",
