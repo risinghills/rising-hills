@@ -18,12 +18,12 @@
   ],
   "staff": [
     {
-      "slug": "risinghills0221",
-      "name": "유경열",
-      "title": "팀장",
+      "slug": "risinghills1",
+      "name": "최훈희",
+      "title": "부장",
       "field": "all",
-      "bio": "자영업 사장님·스마트스토어 셀러·병의원의 검색 마케팅 질문에 기록과 공식 안내로 답합니다.",
-      "tistory": "https://ky2370.tistory.com/",
+      "bio": "사장님·셀러·병의원의 검색 노출 질문에 기록과 공식 안내로 답합니다.",
+      "tistory": "https://risinghills2006.tistory.com/",
       "brunch": "",
       "active": true
     },
@@ -38,12 +38,12 @@
       "active": true
     },
     {
-      "slug": "risinghills1",
-      "name": "최훈희",
-      "title": "부장",
+      "slug": "risinghills0221",
+      "name": "유경열",
+      "title": "팀장",
       "field": "all",
-      "bio": "사장님·셀러·병의원의 검색 노출 질문에 기록과 공식 안내로 답합니다.",
-      "tistory": "https://risinghills2006.tistory.com/",
+      "bio": "자영업 사장님·스마트스토어 셀러·병의원의 검색 마케팅 질문에 기록과 공식 안내로 답합니다.",
+      "tistory": "https://ky2370.tistory.com/",
       "brunch": "",
       "active": true
     }
