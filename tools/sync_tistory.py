@@ -44,7 +44,15 @@ def main():
         def tag(name):
             m = re.search(rf"<{name}>(.*?)</{name}>", item, re.S)
             v = m.group(1).strip() if m else ""
-            return html.unescape(re.sub(r"^<!\[CDATA\[|\]\]>$", "", v))
+            v = re.sub(r"^<!\[CDATA\[|\]\]>$", "", v)
+            if name == "description":
+                return html.unescape(v)
+            for _ in range(3):   # 티스토리 RSS 제목은 '&amp;middot;'처럼 두 번 변환돼 옴
+                u = html.unescape(v)
+                if u == v:
+                    break
+                v = u
+            return v
         url = tag("link")
         cat = tag("category")
         if not re.fullmatch(r"https://risinghills\.tistory\.com/\d+", url) or cat not in CAT_KEY:

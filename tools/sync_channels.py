@@ -33,6 +33,16 @@ def get(url, timeout=30):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read().decode("utf-8", "replace")
 
 
+def unescape_all(v):
+    """티스토리 RSS는 제목의 '·'를 '&amp;middot;'처럼 두 번 변환해 보낸다 → 더 바뀌지 않을 때까지 푼다(최대 3번)."""
+    for _ in range(3):
+        u = html.unescape(v)
+        if u == v:
+            break
+        v = u
+    return v.strip()
+
+
 def text_of(fragment):
     t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", fragment, flags=re.S)
     t = re.sub(r"<[^>]+>", " ", t)
@@ -57,7 +67,10 @@ def read_rss(rss):
         def tag(name):
             m = re.search(rf"<{name}>(.*?)</{name}>", item, re.S)
             v = m.group(1).strip() if m else ""
-            return html.unescape(re.sub(r"^<!\[CDATA\[|\]\]>$", "", v)).strip()
+            v = re.sub(r"^<!\[CDATA\[|\]\]>$", "", v)
+            if name == "description":
+                return html.unescape(v).strip()
+            return unescape_all(v)
         try:
             date = email.utils.parsedate_to_datetime(tag("pubDate")).astimezone(KST).date().isoformat()
         except Exception:
@@ -130,6 +143,9 @@ def main():
     block = set(ch.get("block_urls") or [])
     company = {p["url"]: p for p in (json.loads(COMPANY.read_text(encoding="utf-8")) if COMPANY.exists() else [])}
     team_old = {p["url"]: p for p in (json.loads(TEAM.read_text(encoding="utf-8")) if TEAM.exists() else [])}
+    for p in list(company.values()) + list(team_old.values()):   # 예전에 덜 풀린 제목(&middot; 등) 정리
+        if p.get("title"):
+            p["title"] = unescape_all(p["title"])
     today = datetime.datetime.now(KST).date().isoformat()
     failures, status = [], []
     feeds = [(c, None) for c in ch.get("company", [])] + [(s, s) for s in ch.get("staff", []) if s.get("active")]
