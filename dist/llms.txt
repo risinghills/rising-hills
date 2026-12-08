@@ -1,14 +1,25 @@
 # 라이징힐즈 (RISING HILLS)
 
-> 브랜드가 발견되고 선택되는 모든 순간을 하나의 성장 전략으로 설계하는 종합 마케팅 에이전시입니다.
+> 네이버 플레이스 상위노출, 스마트스토어 상위노출, 병원마케팅(병의원마케팅), GEO·AI 검색 마케팅을 실행하는 온라인 마케팅 회사입니다. 대표 김수민. 플레이스·스토어·병의원은 일일 노출 기록으로, GEO는 월간 언급·인용 측정 보고서로 공유합니다.
 
 ## Services
 
-- 네이버 플레이스 마케팅
-- 네이버 스마트스토어 마케팅
-- 병·의원 마케팅 및 메디컬 브랜딩
-- SEO 및 GEO(생성형 검색 최적화)
-- 콘텐츠 및 퍼포먼스 마케팅
+- [플레이스 상위노출 관리](https://www.risinghills.co.kr/services/place/): 7일 단위 계약, 매일 순위 보고, 순위 보장 없음
+- [스마트스토어 상위노출 관리](https://www.risinghills.co.kr/services/smartstore/): 7일 단위 계약, 상품 SEO 진단 후 관리, 순위 보장 없음
+- [병의원 마케팅 RISING MEDICAL SEARCH 30](https://www.risinghills.co.kr/services/medical/): 키워드 30개 설계, 콘텐츠 30건 30일 발행, 계약 키워드별 상위노출 확인일부터 30일 보장 관리(누락 시 자동 AS)
+- [GEO·AI 검색 마케팅](https://www.risinghills.co.kr/services/geo/): 월 단위, ChatGPT·Gemini·Perplexity·Claude 반복 측정 보고
+
+## Evidence
+
+- [관리 사례: 플레이스 일자별 순위 기록](https://www.risinghills.co.kr/cases/)
+- [회사 소개](https://www.risinghills.co.kr/about/)
+
+## Insights
+
+- [플레이스 상위노출 가이드](https://www.risinghills.co.kr/insights/naver-place-guide/)
+- [스마트스토어 상위노출 가이드](https://www.risinghills.co.kr/insights/smartstore-search-guide/)
+- [병원마케팅 가이드](https://www.risinghills.co.kr/insights/medical-marketing-guide/)
+- [GEO 마케팅 가이드](https://www.risinghills.co.kr/insights/geo-marketing-guide/)
 
 ## Canonical URL
 
@@ -22,3 +33,4 @@
 
 - Email: eskimoi1227@gmail.com
 - Phone: 010-5833-0221
+- KakaoTalk: https://pf.kakao.com/_vVGJn
