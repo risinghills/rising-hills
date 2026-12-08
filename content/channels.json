@@ -1,9 +1,52 @@
 {
   "_설명": "라이징힐즈 전 채널 목록(대표만 수정). staff 의 active 를 true 로 바꾸면 그 직원 글이 홈페이지에 자동 게재되고 /team/ 소개 페이지가 생긴다. block_urls 에 넣은 글은 게재하지 않는다.",
   "company": [
-    {"id": "ceo-tistory", "name": "라이징힐즈 대표 김수민", "type": "tistory", "home": "https://risinghills.tistory.com/", "rss": "https://risinghills.tistory.com/rss"},
-    {"id": "naver-official", "name": "라이징힐즈 네이버 블로그", "type": "naver", "home": "https://blog.naver.com/rising_hills", "rss": "https://rss.blog.naver.com/rising_hills.xml"}
+    {
+      "id": "ceo-tistory",
+      "name": "라이징힐즈 대표 김수민",
+      "type": "tistory",
+      "home": "https://risinghills.tistory.com/",
+      "rss": "https://risinghills.tistory.com/rss"
+    },
+    {
+      "id": "naver-official",
+      "name": "라이징힐즈 네이버 블로그",
+      "type": "naver",
+      "home": "https://blog.naver.com/rising_hills",
+      "rss": "https://rss.blog.naver.com/rising_hills.xml"
+    }
   ],
-  "staff": [],
+  "staff": [
+    {
+      "slug": "risinghills0221",
+      "name": "유경열",
+      "title": "팀장",
+      "field": "all",
+      "bio": "자영업 사장님·스마트스토어 셀러·병의원의 검색 마케팅 질문에 기록과 공식 안내로 답합니다.",
+      "tistory": "https://ky2370.tistory.com/",
+      "brunch": "",
+      "active": true
+    },
+    {
+      "slug": "rising-hills",
+      "name": "류제성",
+      "title": "영업 매니저",
+      "field": "all",
+      "bio": "동네 매장·스마트스토어·병의원 사장님의 검색 노출 질문에 기록과 공식 안내로 답합니다.",
+      "tistory": "https://rising-hills.tistory.com/",
+      "brunch": "",
+      "active": true
+    },
+    {
+      "slug": "risinghills1",
+      "name": "최훈희",
+      "title": "부장",
+      "field": "all",
+      "bio": "사장님·셀러·병의원의 검색 노출 질문에 기록과 공식 안내로 답합니다.",
+      "tistory": "https://risinghills2006.tistory.com/",
+      "brunch": "",
+      "active": true
+    }
+  ],
   "block_urls": []
 }

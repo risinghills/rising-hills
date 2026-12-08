@@ -15,5 +15,33 @@
    "rss": "https://rss.blog.naver.com/rising_hills.xml"
   }
  ],
- "staff": []
+ "staff": [
+  {
+   "slug": "risinghills0221",
+   "name": "유경열",
+   "title": "팀장",
+   "field": "all",
+   "home": "https://ky2370.tistory.com/",
+   "rss": "https://ky2370.tistory.com/rss",
+   "brunch": ""
+  },
+  {
+   "slug": "rising-hills",
+   "name": "류제성",
+   "title": "영업 매니저",
+   "field": "all",
+   "home": "https://rising-hills.tistory.com/",
+   "rss": "https://rising-hills.tistory.com/rss",
+   "brunch": ""
+  },
+  {
+   "slug": "risinghills1",
+   "name": "최훈희",
+   "title": "부장",
+   "field": "all",
+   "home": "https://risinghills2006.tistory.com/",
+   "rss": "https://risinghills2006.tistory.com/rss",
+   "brunch": ""
+  }
+ ]
 }
