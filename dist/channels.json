@@ -1,0 +1,19 @@
+{
+ "company": [
+  {
+   "id": "ceo-tistory",
+   "name": "라이징힐즈 대표 김수민",
+   "type": "tistory",
+   "home": "https://risinghills.tistory.com/",
+   "rss": "https://risinghills.tistory.com/rss"
+  },
+  {
+   "id": "naver-official",
+   "name": "라이징힐즈 네이버 블로그",
+   "type": "naver",
+   "home": "https://blog.naver.com/rising_hills",
+   "rss": "https://rss.blog.naver.com/rising_hills.xml"
+  }
+ ],
+ "staff": []
+}

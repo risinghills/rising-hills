@@ -203,7 +203,7 @@ def faq_html(faq):
     return f'<section class="faq-block"><h2 id="faq">자주 묻는 질문</h2>{items}</section>'
 
 
-def article_page(a, all_posts, tposts=()):
+def article_page(a, all_posts, tposts=(), team_posts=()):
     cat = CATS[a["category"]]
     path = f"/insights/{a['slug']}/"
     items = [("홈", "/"), ("칼럼", "/insights/"), (a["title"], path)]
@@ -257,6 +257,7 @@ def article_page(a, all_posts, tposts=()):
       {cta_box(a['category'])}
       {rel_html}
       {tistory_section(tposts, a['category'], 3, "같은 분야 티스토리 칼럼")}
+      {team_section(team_posts, a['category'], 3, "같은 분야 팀 칼럼")}
     </main>
 """
     out += FOOTER
@@ -298,7 +299,109 @@ def tistory_section(tposts, cat_key=None, limit=6, title="티스토리 칼럼 �
     return f'<section class="related tistory-posts"><h2>{e(title)}</h2><div class="card-grid">{cards}</div>{more}</section>'
 
 
-def list_page(posts, cat_key=None, tposts=()):
+FIELD_NAME = {"place": "플레이스·자영업 마케팅", "smartstore": "스마트스토어 마케팅", "medical_geo": "병의원·GEO 마케팅"}
+
+
+def load_team():
+    """(게재 직원 목록, 게재 글 목록). 직원 글은 tools/sync_channels.py 가 공개 화면 재검증 후 넣은 것만."""
+    try:
+        ch = json.loads((CONTENT / "channels.json").read_text(encoding="utf-8"))
+        staff = [x for x in ch.get("staff", []) if x.get("active")]
+    except Exception:
+        staff = []
+    try:
+        posts = json.loads((CONTENT / "team_posts.json").read_text(encoding="utf-8"))
+    except Exception:
+        posts = []
+    slugs = {x["slug"] for x in staff}
+    return staff, [t for t in posts if t.get("slug") in slugs]
+
+
+def team_card(t):
+    short = CATS[t["category"]]["short"] if t.get("category") in CATS else "TEAM"
+    return f"""<a class="card" href="{e(t['url'])}" rel="noopener">
+  <span class="card-cat">{short} · {e(t['name'])}</span>
+  <h3>{e(t['title'])}</h3>
+  <p>{e(t['description'])}</p>
+  <span class="card-date">{fmt_date(t['date']) if t.get('date') else ''}</span>
+</a>"""
+
+
+def team_section(team_posts, cat_key=None, limit=6, title="라이징힐즈 팀 칼럼"):
+    """직원 블로그 개별 글 링크(본문 복제 없음). 직원이 없거나 글이 없으면 아무것도 안 그림."""
+    items = [t for t in team_posts if not cat_key or t.get("category") == cat_key][:limit]
+    if not items:
+        return ""
+    more = '<p class="more-link"><a href="/team/">라이징힐즈 팀 소개 →</a></p>'
+    return f'<section class="related team-posts"><h2>{e(title)}</h2><div class="card-grid">{"".join(team_card(t) for t in items)}</div>{more}</section>'
+
+
+def person_id(x):
+    return f"{SITE}/team/{x['slug']}/#person"
+
+
+def team_pages(staff, team_posts):
+    """/team/ 목록과 /team/<slug>/ 직원 소개(ProfilePage + Person). 반환: [(경로, html, 최신일)]
+    dist/team/ 은 매번 지우고 새로 만든다(비활성·삭제된 직원 페이지가 남지 않게)."""
+    import shutil
+    shutil.rmtree(DIST / "team", ignore_errors=True)
+    out = []
+    if not staff:
+        return out
+    people = []
+    for x in staff:
+        mine = [t for t in team_posts if t["slug"] == x["slug"]]
+        same = [u for u in (x.get("tistory"), x.get("brunch")) if u]
+        person = {"@type": "Person", "@id": person_id(x), "name": x["name"], "jobTitle": x.get("title", ""),
+                  "worksFor": {"@id": ORG_ID}, "url": f"{SITE}/team/{x['slug']}/", "sameAs": same,
+                  "knowsAbout": [FIELD_NAME.get(x.get("field"), "")]}
+        people.append(person)
+        path = f"/team/{x['slug']}/"
+        items = [("홈", "/"), ("팀", "/team/"), (x["name"], path)]
+        ld = [{"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + path, "mainEntity": person},
+              breadcrumb_ld(items)]
+        name_line = f"라이징힐즈 {x.get('title', '')} {x['name']}".replace("  ", " ")
+        links = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(lbl)}</a></li>' for lbl, u in (("티스토리", x.get("tistory")), ("브런치", x.get("brunch"))) if u)
+        cards = "".join(team_card(t) for t in mine[:12]) or '<p class="empty">곧 첫 글이 올라옵니다.</p>'
+        desc = f"{name_line} — {FIELD_NAME.get(x.get('field'), '')} 담당. {x.get('bio', '')}".strip()
+        html_ = head(f"{name_line} | 라이징힐즈 팀", desc[:150], path, ld, og_type="profile") + header("/about/")
+        html_ += f"""    <main class="article-wrap page-plain">
+      {crumbs_html(items)}
+      <article class="article">
+        <p class="kicker">RISING HILLS TEAM</p>
+        <h1>{e(name_line)}</h1>
+        <p class="lead">{e(FIELD_NAME.get(x.get('field'), ''))} 담당 · 라이징힐즈 소속 직원입니다. {e(x.get('bio', ''))}</p>
+        <div class="prose"><p>아래 글은 작성자가 본인 블로그에 쓴 칼럼입니다. 글에서 소개하는 서비스는 작성자가 소속된 라이징힐즈의 서비스입니다.</p><ul>{links}</ul></div>
+      </article>
+      <section class="related team-posts"><h2>최근 글</h2><div class="card-grid">{cards}</div></section>
+      {cta_box()}
+    </main>
+"""
+        out.append((path, html_ + FOOTER, max([t["date"] for t in mine if t.get("date")] or ["2026-12-08"])))
+    path = "/team/"
+    items = [("홈", "/"), ("팀", path)]
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "라이징힐즈 팀", "url": SITE + path,
+           "publisher": {"@id": ORG_ID}, "hasPart": [{"@id": person_id(x)} for x in staff]}, breadcrumb_ld(items)]
+    rows = "".join(f"""<a class="card" href="/team/{e(x['slug'])}/">
+  <span class="card-cat">{e(FIELD_NAME.get(x.get('field'), 'TEAM'))}</span>
+  <h3>라이징힐즈 {e(x.get('title', ''))} {e(x['name'])}</h3>
+  <p>{e(x.get('bio', ''))}</p>
+</a>""" for x in staff)
+    desc = "라이징힐즈 대표 김수민과 함께 네이버 플레이스·스마트스토어·병의원·GEO 마케팅을 맡는 팀 구성원과 칼럼을 소개합니다."
+    html_ = head("라이징힐즈 팀 | 분야별 담당자와 칼럼", desc, path, ld) + header("/about/")
+    html_ += f"""    <main class="list-wrap">
+      {crumbs_html(items)}
+      <section class="list-hero"><p class="kicker">RISING HILLS TEAM</p><h1>라이징힐즈 팀</h1><p>{e(desc)}</p></section>
+      <div class="card-grid">{rows}</div>
+      {team_section(team_posts, title="팀 칼럼 최신 글")}
+      {cta_box()}
+    </main>
+"""
+    out.append((path, html_ + FOOTER, max([t["date"] for t in team_posts if t.get("date")] or ["2026-12-08"])))
+    return out
+
+
+def list_page(posts, cat_key=None, tposts=(), team_posts=()):
     if cat_key:
         cat = CATS[cat_key]
         path = f"/insights/topic/{cat_key}/"
@@ -341,6 +444,7 @@ def list_page(posts, cat_key=None, tposts=()):
       <nav class="chips" aria-label="분야">{''.join(chips)}</nav>
       <div class="card-grid" id="post-list">{cards}</div>
       {tistory_section(tposts, cat_key)}
+      {team_section(team_posts, cat_key)}
       {cta_box(cat_key)}
     </main>
     <script>
@@ -412,17 +516,23 @@ def main():
     posts = [load(p) for p in sorted((CONTENT / "insights").glob("*.md"))]
     posts = [p for p in posts if not p.get("draft")]
     tposts = load_tistory()
+    staff, team_posts = load_team()
     for p in posts:
         assert p["category"] in CATS, p["_src"]
     posts.sort(key=lambda p: (iso(p["date"]), p["slug"]), reverse=True)
     pages = [load(p) for p in sorted((CONTENT / "pages").glob("*.md"))]
 
-    urls = [("/", dt.date.today().isoformat())]
+    # 사이트맵 날짜는 '내용이 실제로 바뀐 날'(가장 최근 글 날짜)로 고정 — 날마다 빌드해도 내용이 같으면 파일이 바뀌지 않음
+    latest = max([iso(p.get("updated", p["date"])) for p in posts] + [t["date"] for t in list(tposts) + list(team_posts) if t.get("date")])
+    urls = [("/", latest)]
     for p in posts:
-        write(f"/insights/{p['slug']}/", article_page(p, posts, tposts))
+        write(f"/insights/{p['slug']}/", article_page(p, posts, tposts, team_posts))
         urls.append((f"/insights/{p['slug']}/", iso(p.get("updated", p["date"]))))
-    write("/insights/", list_page(posts, tposts=tposts))
-    urls.append(("/insights/", dt.date.today().isoformat()))
+    write("/insights/", list_page(posts, tposts=tposts, team_posts=team_posts))
+    urls.append(("/insights/", latest))
+    for path, page_html, d in team_pages(staff, team_posts):
+        write(path, page_html)
+        urls.append((path, d))
     for pg in pages:
         write(pg["path"], plain_page(pg, posts))
         urls.append((pg["path"], iso(pg.get("updated") or pg.get("date") or dt.date.today())))
