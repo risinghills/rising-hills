@@ -74,10 +74,11 @@ def read_rss(rss):
                 return html.unescape(v).strip()
             return unescape_all(v)
         try:
-            date = email.utils.parsedate_to_datetime(tag("pubDate")).astimezone(KST).date().isoformat()
+            dtm = email.utils.parsedate_to_datetime(tag("pubDate")).astimezone(KST)
+            date, ts = dtm.date().isoformat(), dtm.isoformat(timespec="seconds")
         except Exception:
-            date = ""
-        out.append({"url": tag("link").split("?")[0], "title": tag("title"), "date": date,
+            date, ts = "", ""
+        out.append({"url": tag("link").split("?")[0], "title": tag("title"), "date": date, "ts": ts,
                     "category": tag("category"), "description": blurb(tag("description"))})
     return out
 
@@ -183,7 +184,7 @@ def main():
             if ok is None and it["url"] in team_old and shown_text_ok(team_old[it["url"]])[0]:
                 team[it["url"]] = team_old[it["url"]]
             elif ok:
-                team[it["url"]] = {"url": it["url"], "title": it["title"], "date": it["date"],
+                team[it["url"]] = {"url": it["url"], "title": it["title"], "date": it["date"], "ts": it["ts"],
                                    "category": CAT_KEY.get(it["category"]), "description": it["description"],
                                    "slug": staff["slug"], "name": staff["name"], "title_role": staff.get("title", "")}
             elif ok is False:
@@ -204,7 +205,7 @@ def main():
                 team[u] = p
             status.append(f"{name}: {'오늘 발행 ✓' if posted_today else '오늘 발행 없음'}")
     company_list = sorted(company.values(), key=lambda p: (p.get("date") or "", p["url"]), reverse=True)
-    team_list = sorted(team.values(), key=lambda p: (p.get("date") or "", p["url"]), reverse=True)
+    team_list = sorted(team.values(), key=lambda p: (p.get("date") or "", p.get("ts") or "", p["url"]), reverse=True)   # 같은 날은 발행 시각순
     public_channels = {"company": [{k: c.get(k) for k in ("id", "name", "type", "home", "rss")} for c in ch.get("company", [])],
                        "staff": [{"slug": s["slug"], "name": s["name"], "title": s.get("title"), "field": s.get("field"),
                                   "home": s.get("tistory"), "rss": s.get("tistory", "").rstrip("/") + "/rss",

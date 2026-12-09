@@ -68,10 +68,11 @@ def read_blog(bid, excluded=None):
             continue
         total += 1
         try:
-            date = email.utils.parsedate_to_datetime(tag("pubDate")).astimezone(KST).date().isoformat()
+            dtm = email.utils.parsedate_to_datetime(tag("pubDate")).astimezone(KST)
+            date, ts = dtm.date().isoformat(), dtm.isoformat(timespec="seconds")
         except Exception:
-            date = ""
-        it = {"url": f"https://blog.naver.com/{bid}/{m.group(1)}", "title": tag("title"), "date": date,
+            date, ts = "", ""
+        it = {"url": f"https://blog.naver.com/{bid}/{m.group(1)}", "title": tag("title"), "date": date, "ts": ts,
               "category": CAT_KEY.get(norm(tag("category"))), "description": blurb(tag("description")), "blog": bid}
         bad = FORBIDDEN.search(it["title"] + " " + it["description"])
         if bad:
@@ -82,7 +83,7 @@ def read_blog(bid, excluded=None):
         out.append(it)
     if not total:
         raise RuntimeError("RSS에 글 없음")
-    out.sort(key=lambda p: (p["date"], int(p["url"].rsplit("/", 1)[1])), reverse=True)
+    out.sort(key=lambda p: (p["ts"], int(p["url"].rsplit("/", 1)[1])), reverse=True)
     return out[:PER_BLOG]
 
 
@@ -103,7 +104,7 @@ def main():
             items = [p for p in old if p.get("blog") == b["id"]]
         for it in items:
             posts.append({**it, "name": b["name"], "role": b.get("role", "")})
-    posts.sort(key=lambda p: (p["date"], p["url"]), reverse=True)
+    posts.sort(key=lambda p: (p.get("ts") or p["date"], p["url"]), reverse=True)   # 같은 날은 발행 시각순
     new = json.dumps(posts, ensure_ascii=False, indent=1)
     cur = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
     changed = new != cur

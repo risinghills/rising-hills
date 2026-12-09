@@ -420,7 +420,7 @@ def naver_pick(nposts, cat_key=None, per_blog=2, limit=6):
     """블로그 칼럼 칸에 보일 글: 블로그마다 최신 per_blog 편 → 날짜순 최대 limit 장(한 블로그가 칸을 독차지하지 않게).
     18:00 검수(daily_site_audit.py)도 이 규칙으로 기대 목록을 만든다."""
     pool = [t for t in nposts if not cat_key or t.get("category") == cat_key]
-    pool.sort(key=lambda t: (t.get("date") or "", t["url"]), reverse=True)
+    pool.sort(key=lambda t: (t.get("ts") or t.get("date") or "", t["url"]), reverse=True)   # 같은 날은 발행 시각순
     seen, out = {}, []
     for t in pool:
         if seen.get(t["blog"], 0) < per_blog:
