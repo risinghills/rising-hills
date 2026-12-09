@@ -229,3 +229,7 @@ a { color: inherit; }
 .blog-dir li.soon span { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--rule); color: var(--muted); font-size: 12px; font-weight: 700; }
 .blog-dir li { display: flex; }
 .blog-dir li a, .blog-dir li.soon { flex: 1; }
+
+/* 실무 칼럼 목적 문장(2026-12-09): 글쓴이 줄 바로 아래, 구분선은 한 번만 */
+.byline:has(+ .series-note) { margin-bottom: 6px; padding-bottom: 0; border-bottom: 0; }
+.byline.series-note { font-size: 13px; }

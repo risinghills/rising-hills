@@ -214,6 +214,45 @@ def iso(d):
     return d if isinstance(d, str) else d.isoformat()
 
 
+SERIES = {"실무": "실무 칼럼"}   # 2026-12-09 대표 지시: 매일 13:00 홈페이지 '실무 칼럼'(분야 가이드와 구분)
+
+
+def pub_ts(p):
+    """칼럼 공개 시각(ISO, +09:00). 앞머리 published(시간대 포함)가 있으면 그 값, 없으면 날짜."""
+    v = p.get("published")
+    if v is None:
+        return iso(p["date"])
+    if isinstance(v, dt.datetime):
+        if v.tzinfo is None:
+            sys.exit(f"published 에 시간대가 없음: {p.get('_src')}")
+        return v.isoformat(timespec="minutes")
+    v = str(v)
+    t = dt.datetime.fromisoformat(v)
+    if t.tzinfo is None:
+        sys.exit(f"published 에 시간대가 없음: {p.get('_src')}")
+    return t.isoformat(timespec="minutes")
+
+
+def load_posts(content_dir=None, now=None):
+    """공개할 칼럼 목록: draft 제외 + 공개 시각(published)이 아직 안 된 글 제외(조기 공개 차단). 18:00 검수도 이 함수를 쓴다."""
+    now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+    out = []
+    for f in sorted(((content_dir or CONTENT) / "insights").glob("*.md")):
+        p = load(f)
+        if p.get("draft"):
+            continue
+        if p.get("series") is not None and p["series"] not in SERIES:
+            sys.exit(f"알 수 없는 series: {f}")
+        if p.get("published") is not None and dt.datetime.fromisoformat(pub_ts(p)) > now:
+            continue
+        out.append(p)
+    return out
+
+
+def series_label(p):
+    return SERIES.get(p.get("series"), "")
+
+
 def author_box():
     return """<aside class="author-box">
   <span class="author-badge" aria-hidden="true">RH</span>
@@ -225,15 +264,15 @@ def author_box():
 </aside>"""
 
 
-def cta_box(cat=None):
+def cta_box(cat=None, single=False):
     svc = CATS.get(cat, {}).get("service", "/services/")
+    kakao = "" if single else '\n    <a class="btn-line" href="https://pf.kakao.com/_vVGJn" rel="noopener">카카오톡 상담</a>'
     return f"""<section class="cta-box">
   <p class="cta-kicker">FREE DIAGNOSIS</p>
   <h2>우리 매장·상품·병원이 지금 검색에서 어디에 있는지부터 확인해 보세요</h2>
   <p>현재 순위, 경쟁 상황, 놓치고 있는 설정을 무료로 진단해 드립니다. 상담에서 무리한 약속은 하지 않습니다.</p>
   <div class="cta-actions">
-    <a class="btn-red" href="/#contact">무료 진단 문의</a>
-    <a class="btn-line" href="https://pf.kakao.com/_vVGJn" rel="noopener">카카오톡 상담</a>
+    <a class="btn-red" href="/#contact">무료 진단 문의</a>{kakao}
     <a class="btn-line" href="{svc}">서비스 자세히 보기</a>
   </div>
 </section>"""
@@ -258,7 +297,7 @@ def article_page(a, all_posts, tposts=(), team_posts=()):
             "@type": "Article",
             "headline": a["title"],
             "description": a["description"],
-            "datePublished": iso(a["date"]),
+            "datePublished": pub_ts(a),
             "dateModified": iso(a.get("updated", a["date"])),
             "inLanguage": "ko-KR",
             "mainEntityOfPage": SITE + path,
@@ -290,16 +329,16 @@ def article_page(a, all_posts, tposts=(), team_posts=()):
     out += f"""    <main class="article-wrap">
       {crumbs_html(items)}
       <article class="article">
-        <p class="kicker"><a href="/insights/?cat={a['category']}">{cat['short']} · {e(cat['name'])}</a></p>
+        <p class="kicker"><a href="/insights/?cat={a['category']}">{cat['short']} · {e(cat['name'])}</a>{(' · ' + series_label(a)) if series_label(a) else ''}</p>
         <h1>{e(a['title'])}</h1>
-        <p class="byline">글 라이징힐즈 총괄 이사 신동화 ㅣ Shin Dong Hwa · {dates}</p>
+        <p class="byline">글 라이징힐즈 총괄 이사 신동화 ㅣ Shin Dong Hwa · {dates}</p>{'\n        <p class="byline series-note">라이징힐즈의 마케팅 서비스와 계약 검토 기준을 설명하는 실무 칼럼입니다.</p>' if a.get('series') == '실무' else ''}
         {('<section class="tldr"><p class="tldr-title">3줄 요약</p><ol>' + summary + '</ol></section>') if summary else ''}
         <div class="prose">{body}</div>
         {faq_html(a.get('faq'))}
         {src_html}
         {author_box()}
       </article>
-      {cta_box(a['category'])}
+      {cta_box(a['category'], single=bool(a.get('series')))}
       {rel_html}
       {tistory_section(tposts, a['category'], 3, "같은 분야 티스토리 칼럼")}
       {team_section(team_posts, a['category'], 3, "같은 분야 팀 칼럼")}
@@ -314,7 +353,7 @@ def article_page(a, all_posts, tposts=(), team_posts=()):
 def card(p):
     cat = CATS[p["category"]]
     return f"""<a class="card" data-cat="{p['category']}" href="/insights/{p['slug']}/">
-  <span class="card-cat">{cat['short']}</span>
+  <span class="card-cat">{cat['short']}{(' · ' + series_label(p)) if series_label(p) else ''}</span>
   <h3>{e(p['title'])}</h3>
   <p>{e(p['description'])}</p>
   <span class="card-date">{fmt_date(p['date'])}</span>
@@ -388,7 +427,7 @@ def home_pick(posts, tposts, team_posts, nposts, limit=12):
     """메인 '최신 칼럼'(2026-12-09 대표 지시: 모든 칼럼) — 홈페이지 칼럼 + 티스토리(신동화·직원) + 네이버 블로그.
     채널(블로그)마다 최신 1편은 보장 + 남은 칸은 최신순(채널당 최대 2편) → 발행 시각 최신순 최대 limit 장. 18:00 검수도 이 함수로 기대 목록을 만든다."""
     rows = [{"url": f"/insights/{p['slug']}/", "title": p["title"], "description": p["description"], "date": iso(p["date"]),
-             "ts": iso(p["date"]), "category": p["category"], "blog": "home", "name": "신동화", "ch": "칼럼"} for p in posts]
+             "ts": pub_ts(p), "category": p["category"], "blog": "home", "name": "신동화", "ch": series_label(p) or "칼럼"} for p in posts]
     # blog 키에 채널을 붙여 구분(류제성은 티스토리 구분값과 네이버 아이디가 같은 'rising-hills')
     rows += [{**t, "ch": "티스토리", "blog": "tistory:" + str(t["blog"])} for t in tistory_all(tposts, team_posts, ())]
     rows += [{**t, "ch": "네이버 블로그", "blog": "naver:" + str(t["blog"])} for t in nposts]
@@ -841,14 +880,13 @@ def home_reviews(d):
 
 
 def main():
-    posts = [load(p) for p in sorted((CONTENT / "insights").glob("*.md"))]
-    posts = [p for p in posts if not p.get("draft")]
+    posts = load_posts()
     tposts = load_tistory()
     staff, team_posts = load_team()
     naver = load_naver()
     for p in posts:
         assert p["category"] in CATS, p["_src"]
-    posts.sort(key=lambda p: (iso(p["date"]), p["slug"]), reverse=True)
+    posts.sort(key=lambda p: (pub_ts(p), p["slug"]), reverse=True)
     pages = [load(p) for p in sorted((CONTENT / "pages").glob("*.md"))]
     rv = load_reviews()
     if not rv:   # 후기 비공개: 메뉴·탭·연결 문장 모두 뺌
