@@ -373,6 +373,26 @@ def team_card(t):
 </a>"""
 
 
+
+def tistory_card(t):
+    short = CATS[t["category"]]["short"] if t.get("category") in CATS else "TISTORY"
+    return f"""<a class="card" href="{e(t['url'])}" rel="noopener">
+  <span class="card-cat">{short} · 신동화 총괄 이사</span>
+  <h3>{e(t['title'])}</h3>
+  <p>{e(t['description'])}</p>
+  <span class="card-date">{fmt_date(t['date']) if t.get('date') else ''}</span>
+</a>"""
+
+
+def home_latest(posts, tposts, team_posts, limit=6):
+    """메인 '최신 칼럼': 홈페이지 칼럼 + 총괄 이사 티스토리 + 직원 블로그 글을 날짜순으로 섞어 최신 limit개.
+    매시간 동기화(sync_channels → build_pages)로 직원 새 글이 자동으로 들어온다. 같은 날짜면 티스토리·직원 글을 먼저."""
+    rows = [(iso(p["date"]), 0, card(p)) for p in posts]
+    rows += [(t.get("date") or "", 2, tistory_card(t)) for t in tposts]
+    rows += [(t.get("date") or "", 1, team_card(t)) for t in team_posts]
+    rows.sort(key=lambda r: (str(r[0]), r[1]), reverse=True)
+    return "".join(r[2] for r in rows[:limit])
+
 def team_section(team_posts, cat_key=None, limit=6, title="라이징힐즈 팀 칼럼"):
     """직원 블로그 개별 글 링크(본문 복제 없음). 직원이 없거나 글이 없으면 아무것도 안 그림."""
     items = [t for t in team_posts if not cat_key or t.get("category") == cat_key][:limit]
@@ -744,7 +764,7 @@ def main():
     # 홈 화면 '최신 칼럼' 섹션 갱신 (표시용 주석 사이를 교체)
     idx = DIST / "index.html"
     s = idx.read_text(encoding="utf-8")
-    latest = "".join(card(p) for p in posts[:3]) or '<p class="empty">곧 첫 칼럼이 올라옵니다.</p>'
+    latest = home_latest(posts, tposts, team_posts) or '<p class="empty">곧 첫 칼럼이 올라옵니다.</p>'
     s2 = re.sub(r"(<!-- LATEST_INSIGHTS_START -->).*?(<!-- LATEST_INSIGHTS_END -->)",
                 lambda m: m.group(1) + latest + m.group(2), s, flags=re.S)
     if s2 != s:
