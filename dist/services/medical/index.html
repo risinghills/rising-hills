@@ -27,11 +27,20 @@
   <body class="sub">
     <header class="sub-header">
       <a class="brand-name" href="/">라이징힐즈 <span class="brand-separator">I</span> RISING HILLS</a>
-      <nav aria-label="주요 메뉴"><a href="/about/">ABOUT</a><a href="/services/" aria-current="page">SERVICES</a><a href="/cases/">CASES</a><a href="/insights/">INSIGHTS</a><a href="/#contact">CONTACT</a></nav>
+      <nav aria-label="주요 메뉴"><div class="nav-item"><a href="/about/">ABOUT</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-about" aria-label="ABOUT 하위 메뉴"><span aria-hidden="true">▾</span></button><div class="nav-sub" id="sub-about"><a href="/about/">회사 소개</a><a href="/team/">라이징힐즈 팀</a></div></div><a href="/services/" aria-current="page">SERVICES</a><a href="/cases/">CASES</a><a href="/insights/">INSIGHTS</a><a href="/#contact">CONTACT</a></nav>
       <a class="header-cta" href="/#contact">무료 진단 문의</a>
     </header>
+    <script>(()=>{const items=[...document.querySelectorAll('.nav-item')];
+const close=(x,f)=>{x.classList.remove('open');const b=x.querySelector('.nav-toggle');if(b){b.setAttribute('aria-expanded','false');if(f)b.focus();}};
+items.forEach(x=>{const b=x.querySelector('.nav-toggle');
+b&&b.addEventListener('click',()=>{const o=!x.classList.contains('open');items.forEach(y=>close(y));x.classList.remove('force-closed');if(o){x.classList.add('open');b.setAttribute('aria-expanded','true');}});
+x.addEventListener('keydown',ev=>{if(ev.key==='Escape'){const was=x.classList.contains('open');close(x,was);x.classList.add('force-closed');}});
+x.addEventListener('mouseleave',()=>x.classList.remove('force-closed'));
+x.addEventListener('focusout',ev=>{if(!x.contains(ev.relatedTarget)){close(x);x.classList.remove('force-closed');}});});
+document.addEventListener('click',ev=>{items.forEach(x=>{if(!x.contains(ev.target))close(x);});});})();</script>
     <main class="article-wrap page-plain">
       <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a><span class="sep">/</span><a href="/services/">서비스</a><span class="sep">/</span><span aria-current="page">병의원 마케팅</span></nav>
+      
       <article class="article">
         <p class="kicker">SERVICE · MEDICAL</p>
         <h1>병의원 마케팅 · RISING MEDICAL SEARCH 30</h1>

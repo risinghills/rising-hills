@@ -23,6 +23,7 @@ CONTENT = ROOT / "content"
 SITE = "https://www.risinghills.co.kr"
 ORG_ID = SITE + "/#organization"
 PERSON_ID = SITE + "/about/#kim-sumin"
+AUTHOR_ID = SITE + "/about/#shin-dong-hwa"   # 칼럼 글쓴이(대표 결정 2026-12-09): 총괄 이사 신동화
 
 CATS = {
     "place": {"name": "플레이스 마케팅", "short": "PLACE", "service": "/services/place/"},
@@ -95,15 +96,57 @@ def head(title, desc, path, jsonld, og_type="website", extra=""):
 """
 
 
+# 상단 메뉴의 하위 메뉴(마우스를 올리면 펼침). 페이지 안 탭(sub_tabs)도 같은 목록을 쓴다.
+SUBNAV = {
+    "/about/": [("/about/", "회사 소개"), ("/team/", "라이징힐즈 팀")],
+}
+
+
+def sub_tabs(group, current):
+    """하위 메뉴가 있는 묶음의 페이지 위쪽 탭(휴대폰에서도 보이도록)."""
+    subs = SUBNAV.get(group)
+    if not subs:
+        return ""
+    return '<nav class="sub-tabs" aria-label="하위 메뉴">' + "".join(
+        f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{e(t)}</a>' for h, t in subs) + "</nav>"
+
+
+def nav_links(active=""):
+    """active: 지금 페이지 주소. 하위 메뉴가 있으면 실제 페이지 링크에만 aria-current, 위 메뉴는 is-active 표시만."""
+    out = []
+    for h, t in NAV:
+        subs = SUBNAV.get(h)
+        if not subs:
+            out.append(f'<a href="{h}"{" aria-current=\"page\"" if active == h else ""}>{t}</a>')
+            continue
+        in_group = active == h or any(sh == active for sh, _ in subs)
+        sid = "sub-" + h.strip("/").replace("/", "-")
+        items = "".join(f'<a href="{sh}"{" aria-current=\"page\"" if sh == active else ""}>{e(st)}</a>' for sh, st in subs)
+        out.append(f'<div class="nav-item"><a href="{h}"{" class=\"is-active\"" if in_group else ""}>{t}</a>'
+                   f'<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="{sid}" aria-label="{t} 하위 메뉴">'
+                   f'<span aria-hidden="true">▾</span></button><div class="nav-sub" id="{sid}">{items}</div></div>')
+    return "".join(out)
+
+
+# 하위 메뉴 펼침 버튼: 누르면 열고 닫기, Esc·바깥 클릭이면 닫기(키보드 사용자용)
+NAV_JS = """<script>(()=>{const items=[...document.querySelectorAll('.nav-item')];
+const close=(x,f)=>{x.classList.remove('open');const b=x.querySelector('.nav-toggle');if(b){b.setAttribute('aria-expanded','false');if(f)b.focus();}};
+items.forEach(x=>{const b=x.querySelector('.nav-toggle');
+b&&b.addEventListener('click',()=>{const o=!x.classList.contains('open');items.forEach(y=>close(y));x.classList.remove('force-closed');if(o){x.classList.add('open');b.setAttribute('aria-expanded','true');}});
+x.addEventListener('keydown',ev=>{if(ev.key==='Escape'){const was=x.classList.contains('open');close(x,was);x.classList.add('force-closed');}});
+x.addEventListener('mouseleave',()=>x.classList.remove('force-closed'));
+x.addEventListener('focusout',ev=>{if(!x.contains(ev.relatedTarget)){close(x);x.classList.remove('force-closed');}});});
+document.addEventListener('click',ev=>{items.forEach(x=>{if(!x.contains(ev.target))close(x);});});})();</script>"""
+
+
 def header(active=""):
-    links = "".join(
-        f'<a href="{h}"{" aria-current=\"page\"" if active == h else ""}>{t}</a>' for h, t in NAV
-    )
+    links = nav_links(active)
     return f"""    <header class="sub-header">
       <a class="brand-name" href="/">라이징힐즈 <span class="brand-separator">I</span> RISING HILLS</a>
       <nav aria-label="주요 메뉴">{links}</nav>
       <a class="header-cta" href="/#contact">무료 진단 문의</a>
     </header>
+    {NAV_JS}
 """
 
 
@@ -173,8 +216,8 @@ def author_box():
     return """<aside class="author-box">
   <span class="author-badge" aria-hidden="true">RH</span>
   <div>
-    <p class="author-name">김수민 <span>라이징힐즈 대표</span></p>
-    <p>네이버 플레이스·스마트스토어 검색 노출과 병의원 검색 마케팅을 직접 실행하고, 측정일이 적힌 노출 기록으로 보고합니다. 이 글은 실제 운영 기록과 공식 공지를 바탕으로 썼습니다.</p>
+    <p class="author-name">라이징힐즈 총괄 이사 신동화 <span>ㅣ Shin Dong Hwa</span></p>
+    <p>라이징힐즈 홈페이지 칼럼의 글쓴이입니다. 이 글은 라이징힐즈의 실제 운영 기록과 공식 공지를 바탕으로 썼습니다.</p>
     <a href="/about/">회사 소개 보기 →</a>
   </div>
 </aside>"""
@@ -217,7 +260,7 @@ def article_page(a, all_posts, tposts=(), team_posts=()):
             "dateModified": iso(a.get("updated", a["date"])),
             "inLanguage": "ko-KR",
             "mainEntityOfPage": SITE + path,
-            "author": {"@type": "Person", "@id": PERSON_ID, "name": "김수민", "jobTitle": "대표", "url": SITE + "/about/"},
+            "author": {"@type": "Person", "@id": AUTHOR_ID, "name": "신동화", "alternateName": "Shin Dong Hwa", "jobTitle": "총괄 이사", "url": SITE + "/about/#shin-dong-hwa", "worksFor": {"@id": ORG_ID}},
             "publisher": {"@id": ORG_ID},
             "about": cat["name"],
             "image": SITE + "/assets/og-default.png",
@@ -247,7 +290,7 @@ def article_page(a, all_posts, tposts=(), team_posts=()):
       <article class="article">
         <p class="kicker"><a href="/insights/?cat={a['category']}">{cat['short']} · {e(cat['name'])}</a></p>
         <h1>{e(a['title'])}</h1>
-        <p class="byline">글 김수민(라이징힐즈 대표) · {dates}</p>
+        <p class="byline">글 라이징힐즈 총괄 이사 신동화 ㅣ Shin Dong Hwa · {dates}</p>
         {('<section class="tldr"><p class="tldr-title">3줄 요약</p><ol>' + summary + '</ol></section>') if summary else ''}
         <div class="prose">{body}</div>
         {faq_html(a.get('faq'))}
@@ -374,8 +417,8 @@ def team_pages(staff, team_posts):
             person["alternateName"] = x["name_en"]
         people.append(person)
         path = f"/team/{x['slug']}/"
-        items = [("홈", "/"), ("팀", "/team/"), (x["name"], path)]
-        ld = [{"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + path, "mainEntity": person},
+        items = [("홈", "/"), ("회사 소개", "/about/"), ("라이징힐즈 팀", "/team/"), (x["name"], path)]
+        ld = [{"@context": "https://schema.org", "@type": "ProfilePage", "@id": SITE + path, "url": SITE + path, "mainEntity": person},
               breadcrumb_ld(items)]
         top, bottom = name_lines(x)
         name_line = f"라이징힐즈 {role_of(x)} {x['name']}".replace("  ", " ")
@@ -398,19 +441,20 @@ def team_pages(staff, team_posts):
 """
         out.append((path, html_ + FOOTER, max([t["date"] for t in mine if t.get("date")] or ["2026-12-08"])))
     path = "/team/"
-    items = [("홈", "/"), ("팀", path)]
+    items = [("홈", "/"), ("회사 소개", "/about/"), ("라이징힐즈 팀", path)]
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "라이징힐즈 팀", "url": SITE + path,
-           "publisher": {"@id": ORG_ID}, "hasPart": [{"@id": person_id(x)} for x in staff]}, breadcrumb_ld(items)]
+           "publisher": {"@id": ORG_ID}, "hasPart": [{"@type": "ProfilePage", "@id": SITE + f"/team/{x['slug']}/", "url": SITE + f"/team/{x['slug']}/"} for x in staff]}, breadcrumb_ld(items)]
     rows = "".join(f"""<a class="card" href="/team/{e(x['slug'])}/">
   <span class="card-cat">{e(FIELD_NAME.get(x.get('field'), 'TEAM'))}</span>
   <p class="team-dept">{e(name_lines(x)[0])}</p>
   <h3>{e(name_lines(x)[1])}</h3>
   <p>{e(x.get('bio', ''))}</p>
 </a>""" for x in staff)
-    desc = "라이징힐즈 대표 김수민과 함께 네이버 플레이스·스마트스토어·병의원·GEO 마케팅을 맡는 팀 구성원과 칼럼을 소개합니다."
-    html_ = head("라이징힐즈 팀 | 분야별 담당자와 칼럼", desc, path, ld) + header("/about/")
+    desc = "라이징힐즈 총괄 이사 신동화와 함께 네이버 플레이스·스마트스토어·병의원·GEO 마케팅을 맡는 팀 구성원과 칼럼을 소개합니다."
+    html_ = head("라이징힐즈 팀 | 분야별 담당자와 칼럼", desc, path, ld) + header("/team/")
     html_ += f"""    <main class="list-wrap">
       {crumbs_html(items)}
+      {sub_tabs("/about/", "/team/")}
       <section class="list-hero"><p class="kicker">RISING HILLS TEAM</p><h1>라이징힐즈 팀</h1><p>{e(desc)}</p></section>
       <div class="card-grid">{rows}</div>
       {team_section(team_posts, title="팀 칼럼 최신 글")}
@@ -427,7 +471,7 @@ def list_page(posts, cat_key=None, tposts=(), team_posts=()):
         path = f"/insights/topic/{cat_key}/"
         title = f"{cat['name']} 칼럼 | 라이징힐즈"
         h1 = f"{cat['name']} 칼럼"
-        desc = f"라이징힐즈 대표 김수민이 실제 운영 기록과 공식 자료로 정리한 {cat['name']} 칼럼 모음입니다."
+        desc = f"라이징힐즈 총괄 이사 신동화가 실제 운영 기록과 공식 자료로 정리한 {cat['name']} 칼럼 모음입니다."
         items = [("홈", "/"), ("칼럼", "/insights/"), (cat["name"], path)]
         posts = [p for p in posts if p["category"] == cat_key]
     else:
@@ -511,6 +555,7 @@ def plain_page(pg, posts):
     out += header(pg.get("nav_active", ""))
     out += f"""    <main class="article-wrap page-{e(pg.get('layout', 'plain'))}">
       {crumbs_html(items)}
+      {sub_tabs(pg.get('nav_active') or path, path)}
       <article class="article">
         {('<p class="kicker">' + e(pg['kicker']) + '</p>') if pg.get('kicker') else ''}
         <h1>{e(pg['h1'])}</h1>

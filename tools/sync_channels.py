@@ -25,7 +25,9 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 CAT_KEY = {"플레이스 마케팅": "place", "스마트스토어 마케팅": "smartstore", "병의원 마케팅": "medical", "GEO·AI 검색 마케팅": "geo"}
 FIELD_CATS = {"place": {"place"}, "smartstore": {"smartstore"}, "medical_geo": {"medical", "geo"},
               "all": {"place", "smartstore", "medical", "geo"}}
-FORBIDDEN = re.compile(r"(순위\s*보장|1위\s*보장|100\s*%|무조건|완벽\s*보장|부작용\s*없)")
+# "순위 보장 없음"·"보장하지 않습니다"처럼 부정하는 문장은 통과(2026-12-09 Codex 지적: 오탐)
+NEG = r"(?!\s*(?:은|는|을|를|이|가)?\s*(?:없|하지|않|불가|금지|아님|못|어렵))"
+FORBIDDEN = re.compile(r"(순위\s*보장" + NEG + r"|1위\s*보장" + NEG + r"|100\s*%|무조건|완벽\s*보장" + NEG + r"|부작용\s*없)")
 UA = {"User-Agent": "Mozilla/5.0 (risinghills site build)"}
 
 
@@ -187,6 +189,19 @@ def main():
             elif ok is False:
                 failures.append(f"{name} 글 미게재({why}): {it['url']}")
         if staff:
+            # RSS 는 최근 글만 보여 준다 → RSS 밖으로 밀린 예전 게재 글은 유지(2026-12-09 Codex 지적: 누락 방지).
+            # 단 차단 목록·카드 문구 검사는 다시 적용하고, --full(매일 12:30 실행)일 때는 공개 화면을 다시 읽어
+            # 확실히 실패(삭제 404·검사 탈락)한 글만 내린다.
+            seen_urls = {it["url"] for it in items}
+            for u, p in team_old.items():
+                if p.get("slug") != staff["slug"] or u in seen_urls or u in block or u in team or not shown_text_ok(p)[0]:
+                    continue
+                if "--full" in sys.argv:
+                    ok, why = check_public(u, staff)
+                    if ok is False:
+                        failures.append(f"{name} 예전 글 내림({why}): {u}")
+                        continue
+                team[u] = p
             status.append(f"{name}: {'오늘 발행 ✓' if posted_today else '오늘 발행 없음'}")
     company_list = sorted(company.values(), key=lambda p: (p.get("date") or "", p["url"]), reverse=True)
     team_list = sorted(team.values(), key=lambda p: (p.get("date") or "", p["url"]), reverse=True)

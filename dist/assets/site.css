@@ -192,3 +192,20 @@ footer { padding: 38px clamp(22px, 4vw, 68px) 32px; color: #8a8d87; background: 
 .latest-grid .card h3 { margin: 0; font-size: 19px; line-height: 1.45; letter-spacing: -.02em; font-family: "Noto Sans KR", sans-serif; }
 .latest-grid .card p { margin: 0; font-size: 15px; line-height: 1.6; color: #5c5f59; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .latest-grid .card-date { margin-top: auto; font-size: 13px; color: #777a74; }
+
+/* 상단 하위 메뉴(2026-12-09) */
+.nav-item { position: relative; display: inline-flex; }
+.nav-sub { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 6px); min-width: 150px; padding: 8px; margin-top: 10px;
+  background: #fff; color: #111; border: 1px solid rgba(0,0,0,.08); border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,.14);
+  display: flex; flex-direction: column; gap: 2px; opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s; z-index: 50; }
+.nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.nav-item:not(.force-closed):hover .nav-sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-sub a { display: block; padding: 9px 12px; border-radius: 6px; font-size: 13px; letter-spacing: 0; white-space: nowrap; opacity: 1 !important; color: #111; box-shadow: none !important; }
+.nav-sub a:hover, .nav-sub a:focus-visible { background: #f2f1ec; color: #df141b; }
+
+/* 하위 메뉴 펼침 버튼(키보드용) */
+.nav-toggle { background: none; border: 0; color: inherit; font: inherit; font-size: 10px; padding: 0 0 0 4px; cursor: pointer; opacity: .7; line-height: 1; }
+.nav-toggle:hover, .nav-toggle:focus-visible { opacity: 1; }
+.nav-item.open .nav-sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-item.force-closed:not(.open) .nav-sub { opacity: 0; visibility: hidden; }
+.nav-item { align-items: center; }

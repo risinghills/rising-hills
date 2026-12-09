@@ -21,6 +21,14 @@ jsonld:
     worksFor: {"@id": "https://www.risinghills.co.kr/#organization"}
     url: https://www.risinghills.co.kr/about/
     knowsAbout: [네이버 플레이스 마케팅, 플레이스 상위노출, 스마트스토어 상위노출, 병원마케팅, GEO 마케팅]
+  - "@context": https://schema.org
+    "@type": Person
+    "@id": https://www.risinghills.co.kr/about/#shin-dong-hwa
+    name: 신동화
+    alternateName: Shin Dong Hwa
+    jobTitle: 총괄 이사
+    worksFor: {"@id": "https://www.risinghills.co.kr/#organization"}
+    url: https://www.risinghills.co.kr/about/#shin-dong-hwa
 ---
 
 ## 한 문장으로
@@ -46,7 +54,11 @@ jsonld:
 
 ## 대표 김수민
 
-라이징힐즈 대표. 네이버 플레이스와 스마트스토어의 검색 노출 관리를 직접 실행하며, 자영업자 커뮤니티 '자영업자의 쉼터'에 플레이스 구조·리뷰·스마트스토어 SEO·GEO에 관한 칼럼을 연재해 왔습니다. 이 홈페이지와 [라이징힐즈 블로그](https://blog.naver.com/rising_hills), [티스토리](https://risinghills.tistory.com/)의 칼럼을 직접 쓰고 검수합니다.
+라이징힐즈 대표. 네이버 플레이스와 스마트스토어의 검색 노출 관리를 직접 실행하며, 자영업자 커뮤니티 '자영업자의 쉼터'에 플레이스 구조·리뷰·스마트스토어 SEO·GEO에 관한 칼럼을 연재해 왔습니다.
+
+## 총괄 이사 신동화 ㅣ Shin Dong Hwa {#shin-dong-hwa}
+
+라이징힐즈 총괄 이사이며, 이 홈페이지 칼럼의 글쓴이입니다.
 
 ## 회사 정보
 

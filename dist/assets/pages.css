@@ -180,3 +180,27 @@ a { color: inherit; }
 /* 팀 소개: 본부 이름 줄 */
 .team-dept { margin: 10px 0 2px; font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
 .article .team-dept { margin: 8px 0 0; font-size: 18px; }
+
+/* 상단 하위 메뉴(2026-12-09) */
+.nav-item { position: relative; display: inline-flex; }
+.nav-sub { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 6px); min-width: 150px; padding: 8px; margin-top: 10px;
+  background: #fff; color: #111; border: 1px solid rgba(0,0,0,.08); border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,.14);
+  display: flex; flex-direction: column; gap: 2px; opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s; z-index: 50; }
+.nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.nav-item:not(.force-closed):hover .nav-sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-sub a { display: block; padding: 9px 12px; border-radius: 6px; font-size: 13px; letter-spacing: 0; white-space: nowrap; opacity: 1 !important; color: #111; box-shadow: none !important; }
+.nav-sub a:hover, .nav-sub a:focus-visible { background: #f2f1ec; color: #df141b; }
+.sub-tabs { display: flex; gap: 8px; margin: 18px 0 6px; flex-wrap: wrap; }
+.sub-tabs a { padding: 8px 16px; border: 1px solid rgba(0,0,0,.14); border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; color: inherit; background: transparent; }
+.sub-tabs a[aria-current] { background: #0b0d0c; color: #fff; border-color: #0b0d0c; }
+.sub-tabs a:hover { border-color: #df141b; }
+@media (max-width: 760px) { .sub-header .nav-sub { display: none; } }
+
+/* 하위 메뉴 펼침 버튼(키보드용) */
+.nav-toggle { background: none; border: 0; color: inherit; font: inherit; font-size: 10px; padding: 0 0 0 4px; cursor: pointer; opacity: .7; line-height: 1; }
+.nav-toggle:hover, .nav-toggle:focus-visible { opacity: 1; }
+.nav-item.open .nav-sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-item.force-closed:not(.open) .nav-sub { opacity: 0; visibility: hidden; }
+.nav-item { align-items: center; }
+.sub-header nav a.is-active { opacity: 1; box-shadow: inset 0 -2px 0 var(--red); padding-bottom: 4px; }
+@media (max-width: 760px) { .sub-header .nav-toggle { display: none; } }
