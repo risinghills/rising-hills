@@ -199,7 +199,7 @@
           <label class="message-field"><span>상담 내용</span><textarea name="message" rows="4" placeholder="현재 상황과 목표를 간단히 남겨주세요"></textarea></label>
           <div class="contact-form-foot">
             <label class="consent"><input type="checkbox" name="consent" required /><span>문의 확인과 답변을 위한 개인정보 수집에 동의합니다.</span></label>
-            <button type="submit">문의 요청 보내기 <span aria-hidden="true">↗</span></button>
+            <button type="submit">상담 문의 <span aria-hidden="true">↗</span></button>
           </div>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -235,6 +235,10 @@ x.addEventListener('keydown',ev=>{if(ev.key==='Escape'){const was=x.classList.co
 x.addEventListener('mouseleave',()=>x.classList.remove('force-closed'));
 x.addEventListener('focusout',ev=>{if(!x.contains(ev.relatedTarget)){close(x);x.classList.remove('force-closed');}});});
 document.addEventListener('click',ev=>{items.forEach(x=>{if(!x.contains(ev.target))close(x);});});})();</script>
+    <nav class="quick-cta" aria-label="빠른 문의">
+      <a class="quick-cta-form" href="#contact">상담 문의 <span aria-hidden="true">↗</span></a>
+      <a class="quick-cta-kakao" href="https://pf.kakao.com/_vVGJn/chat" target="_blank" rel="noopener">카카오톡 채널 문의 <span aria-hidden="true">↗</span></a>
+    </nav>
     <script src="/assets/site.js"></script>
   </body>
 </html>
