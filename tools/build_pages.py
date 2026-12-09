@@ -629,11 +629,11 @@ def team_plan(staff):
 
 
 # ── 광고주 후기(content/reviews.json → /cases/reviews/ + 메인 화면 흐르는 후기) ──────────────
-REVIEW_NOTE = ("라이징힐즈 마케팅 서비스를 이용한 광고주와 담당자의 카카오톡 대화 중 일부입니다. "
+REVIEW_NOTE = ("라이징힐즈 마케팅 서비스를 이용한 광고주와 담당자의 카카오톡 대화 중 일부로, 광고주의 게시 동의를 받아 소개합니다(후기 작성 대가 없음). "
                "이름·프로필 사진·매장명·지역·순위 보고 화면 등 광고주를 알아볼 수 있는 정보는 가렸고, "
                "카드 문구는 대화에서 발췌했습니다(생략한 부분은 … 로 표시). "
                "개별 광고주의 당시 경험이며, 일반적인 성과나 앞으로의 순위·문의·매출을 보장하지 않습니다.")
-HOME_REVIEW_NOTE = ("광고주와 나눈 카카오톡 대화에서 발췌했습니다(생략은 … 로 표시). 광고주 정보는 가렸으며, "
+HOME_REVIEW_NOTE = ("광고주의 게시 동의를 받아 카카오톡 대화에서 발췌했습니다(후기 대가 없음, 생략은 … 로 표시). 광고주 정보는 가렸으며, "
                     "개별 광고주의 당시 경험으로 같은 결과를 보장하지 않습니다.")
 
 
@@ -656,7 +656,7 @@ def load_reviews():
 
 
 def review_meta(r):
-    return " · ".join(x for x in (r["industry"], "플레이스 마케팅" if r.get("service") == "place" else "", r.get("period", "")) if x)
+    return " · ".join(x for x in (r["industry"], "플레이스 마케팅" if r.get("service") == "place" else "", r.get("period") or "작성 시기 미표기") if x)
 
 
 LIGHTBOX = """<dialog class="lightbox" id="lightbox" aria-label="후기 크게 보기"><form method="dialog"><button class="lightbox-close" aria-label="닫기">닫기 ✕</button></form><img alt="" /></dialog>

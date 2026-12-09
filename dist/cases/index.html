@@ -26,7 +26,7 @@
   <body class="sub">
     <header class="sub-header">
       <a class="brand-name" href="/">라이징힐즈 <span class="brand-separator">I</span> RISING HILLS</a>
-      <nav aria-label="주요 메뉴"><div class="nav-item"><a href="/about/">ABOUT</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-about" aria-label="ABOUT 하위 메뉴"><span aria-hidden="true">▾</span></button><div class="nav-sub" id="sub-about"><a href="/about/">회사 소개</a><a href="/team/">라이징힐즈 팀</a></div></div><a href="/services/">SERVICES</a><a href="/cases/" aria-current="page">CASES</a><a href="/insights/">INSIGHTS</a><a href="/#contact">CONTACT</a></nav>
+      <nav aria-label="주요 메뉴"><div class="nav-item"><a href="/about/">ABOUT</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-about" aria-label="ABOUT 하위 메뉴"><span aria-hidden="true">▾</span></button><div class="nav-sub" id="sub-about"><a href="/about/">회사 소개</a><a href="/team/">라이징힐즈 팀</a></div></div><a href="/services/">SERVICES</a><div class="nav-item"><a href="/cases/" class="is-active">CASES</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-cases" aria-label="CASES 하위 메뉴"><span aria-hidden="true">▾</span></button><div class="nav-sub" id="sub-cases"><a href="/cases/" aria-current="page">관리 사례</a><a href="/cases/reviews/">광고주 후기</a></div></div><a href="/insights/">INSIGHTS</a><a href="/#contact">CONTACT</a></nav>
       <a class="header-cta" href="/#contact">무료 진단 문의</a>
     </header>
     <script>(()=>{const items=[...document.querySelectorAll('.nav-item')];
@@ -39,7 +39,7 @@ x.addEventListener('focusout',ev=>{if(!x.contains(ev.relatedTarget)){close(x);x.
 document.addEventListener('click',ev=>{items.forEach(x=>{if(!x.contains(ev.target))close(x);});});})();</script>
     <main class="article-wrap page-plain">
       <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a><span class="sep">/</span><span aria-current="page">관리 사례</span></nav>
-      
+      <nav class="sub-tabs" aria-label="하위 메뉴"><a href="/cases/" aria-current="page">관리 사례</a><a href="/cases/reviews/">광고주 후기</a></nav>
       <article class="article">
         <p class="kicker">CASES</p>
         <h1>관리 사례</h1>
@@ -221,7 +221,9 @@ document.addEventListener('click',ev=>{items.forEach(x=>{if(!x.contains(ev.targe
 <li>스마트스토어 랜딩의 사례 화면(예: 오메가3 284위→4위)은 실제 관리 데이터를 바탕으로 상품명을 바꿔 재구성한 화면입니다.</li>
 </ul>
 <h2 id="_4">광고주가 직접 보낸 말</h2>
-<p>상담에서 업종이 비슷한 매장의 순위 기록을 보여 드릴 수도 있습니다(매장명은 가립니다). <a href="/services/place/">플레이스 관리 서비스</a>에서 진행 방식을 먼저 보셔도 좋습니다.</p></div>
+<!--REVIEWS_LINK-->
+<p>순위 보고를 받은 광고주의 카카오톡 대화 화면(정보 가림)은 <a href="/cases/reviews/">광고주 후기</a>에서 볼 수 있습니다. 상담에서 업종이 비슷한 매장의 순위 기록을 보여 드릴 수도 있습니다(매장명은 가립니다). <a href="/services/place/">플레이스 관리 서비스</a>에서 진행 방식을 먼저 보셔도 좋습니다.</p>
+<!--/REVIEWS_LINK--></div>
         
       </article>
       <section class="cta-box">
