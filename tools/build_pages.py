@@ -402,6 +402,55 @@ def team_section(team_posts, cat_key=None, limit=6, title="라이징힐즈 팀 �
     return f'<section class="related team-posts"><h2>{e(title)}</h2><div class="card-grid">{"".join(team_card(t) for t in items)}</div>{more}</section>'
 
 
+def load_naver():
+    """(블로그 칸 목록, 글 목록). channels.json naver_blogs + tools/sync_naver.py 가 만든 content/naver_posts.json."""
+    try:
+        blogs = json.loads((CONTENT / "channels.json").read_text(encoding="utf-8")).get("naver_blogs", [])
+    except Exception:
+        blogs = []
+    try:
+        posts = json.loads((CONTENT / "naver_posts.json").read_text(encoding="utf-8"))
+    except Exception:
+        posts = []
+    ids = {b["id"] for b in blogs if b.get("id")}
+    return blogs, [p for p in posts if p.get("blog") in ids]
+
+
+def naver_pick(nposts, cat_key=None, per_blog=2, limit=6):
+    """블로그 칼럼 칸에 보일 글: 블로그마다 최신 per_blog 편 → 날짜순 최대 limit 장(한 블로그가 칸을 독차지하지 않게).
+    18:00 검수(daily_site_audit.py)도 이 규칙으로 기대 목록을 만든다."""
+    pool = [t for t in nposts if not cat_key or t.get("category") == cat_key]
+    pool.sort(key=lambda t: (t.get("date") or "", t["url"]), reverse=True)
+    seen, out = {}, []
+    for t in pool:
+        if seen.get(t["blog"], 0) < per_blog:
+            seen[t["blog"]] = seen.get(t["blog"], 0) + 1
+            out.append(t)
+    return out[:limit]
+
+
+def naver_section(blogs, nposts, cat_key=None, title="블로그 칼럼 최신 글"):
+    """네이버 블로그 개별 글 링크(본문 복제 없음) + 블로그 바로가기 줄(미개설 블로그는 '개설 예정')."""
+    if not blogs:
+        return ""
+    items = naver_pick(nposts, cat_key)
+    if cat_key and not items:
+        return ""
+    cards = "".join(f"""<a class="card" href="{e(t['url'])}" rel="noopener">
+  <span class="card-cat">{CATS[t['category']]['short'] if t.get('category') in CATS else 'BLOG'} · {e(t['name'])} · 네이버 블로그</span>
+  <h3>{e(t['title'])}</h3>
+  <p>{e(t['description'])}</p>
+  <span class="card-date">{fmt_date(t['date']) if t.get('date') else ''}</span>
+</a>""" for t in items)
+    grid = f'<div class="card-grid">{cards}</div>' if cards else '<p class="empty">곧 첫 블로그 글이 올라옵니다.</p>'
+    links = "".join(
+        f'<li><a href="{e(b["home"])}" rel="noopener"><b>{e(b["name"])}</b> {e(b.get("role", ""))} 블로그 →</a></li>' if b.get("id") and b.get("home")
+        else f'<li class="soon"><b>{e(b["name"])}</b> {e(b.get("role", ""))} 블로그 <span>개설 예정</span></li>'
+        for b in blogs)
+    return (f'<section class="related naver-posts"><h2>{e(title)}</h2>{grid}'
+            f'<ul class="blog-dir" aria-label="라이징힐즈 네이버 블로그 바로가기">{links}</ul></section>')
+
+
 def role_of(x):
     """'브랜드전략 본부 총괄' 처럼 본부+직함(본부가 없으면 직함만)."""
     return " ".join(v for v in (x.get("dept", ""), x.get("title", "")) if v)
@@ -487,7 +536,7 @@ def team_pages(staff, team_posts):
     return out
 
 
-def list_page(posts, cat_key=None, tposts=(), team_posts=()):
+def list_page(posts, cat_key=None, tposts=(), team_posts=(), naver=((), ())):
     if cat_key:
         cat = CATS[cat_key]
         path = f"/insights/topic/{cat_key}/"
@@ -531,6 +580,7 @@ def list_page(posts, cat_key=None, tposts=(), team_posts=()):
       <div class="card-grid" id="post-list">{cards}</div>
       {tistory_section(tposts, cat_key)}
       {team_section(team_posts, cat_key)}
+      {naver_section(naver[0], naver[1], cat_key)}
       {cta_box(cat_key)}
     </main>
     <script>
@@ -736,6 +786,7 @@ def main():
     posts = [p for p in posts if not p.get("draft")]
     tposts = load_tistory()
     staff, team_posts = load_team()
+    naver = load_naver()
     for p in posts:
         assert p["category"] in CATS, p["_src"]
     posts.sort(key=lambda p: (iso(p["date"]), p["slug"]), reverse=True)
@@ -747,12 +798,12 @@ def main():
             pg["_body"] = re.sub(r"<!--REVIEWS_LINK-->.*?<!--/REVIEWS_LINK-->", "", pg["_body"], flags=re.S)
 
     # 사이트맵 날짜는 '내용이 실제로 바뀐 날'(가장 최근 글 날짜)로 고정 — 날마다 빌드해도 내용이 같으면 파일이 바뀌지 않음
-    latest = max([iso(p.get("updated", p["date"])) for p in posts] + [t["date"] for t in list(tposts) + list(team_posts) if t.get("date")])
+    latest = max([iso(p.get("updated", p["date"])) for p in posts] + [t["date"] for t in list(tposts) + list(team_posts) + list(naver[1]) if t.get("date")])
     urls = [("/", latest)]
     for p in posts:
         write(f"/insights/{p['slug']}/", article_page(p, posts, tposts, team_posts))
         urls.append((f"/insights/{p['slug']}/", iso(p.get("updated", p["date"]))))
-    write("/insights/", list_page(posts, tposts=tposts, team_posts=team_posts))
+    write("/insights/", list_page(posts, tposts=tposts, team_posts=team_posts, naver=naver))
     urls.append(("/insights/", latest))
     for path, page_html, d in team_pages(staff, team_posts):
         write(path, page_html)
