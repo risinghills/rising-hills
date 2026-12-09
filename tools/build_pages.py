@@ -384,14 +384,39 @@ def tistory_card(t):
 </a>"""
 
 
-def home_latest(posts, tposts, team_posts, limit=6):
-    """메인 '최신 칼럼': 홈페이지 칼럼 + 총괄 이사 티스토리 + 직원 블로그 글을 날짜순으로 섞어 최신 limit개.
-    매시간 동기화(sync_channels → build_pages)로 직원 새 글이 자동으로 들어온다. 같은 날짜면 티스토리·직원 글을 먼저."""
-    rows = [(iso(p["date"]), 0, card(p)) for p in posts]
-    rows += [(t.get("date") or "", 2, tistory_card(t)) for t in tposts]
-    rows += [(t.get("date") or "", 1, team_card(t)) for t in team_posts]
-    rows.sort(key=lambda r: (str(r[0]), r[1]), reverse=True)
-    return "".join(r[2] for r in rows[:limit])
+def home_pick(posts, tposts, team_posts, nposts, limit=12):
+    """메인 '최신 칼럼'(2026-12-09 대표 지시: 모든 칼럼) — 홈페이지 칼럼 + 티스토리(신동화·직원) + 네이버 블로그.
+    채널(블로그)마다 최신 1편은 보장 + 남은 칸은 최신순(채널당 최대 2편) → 발행 시각 최신순 최대 limit 장. 18:00 검수도 이 함수로 기대 목록을 만든다."""
+    rows = [{"url": f"/insights/{p['slug']}/", "title": p["title"], "description": p["description"], "date": iso(p["date"]),
+             "ts": iso(p["date"]), "category": p["category"], "blog": "home", "name": "신동화", "ch": "칼럼"} for p in posts]
+    # blog 키에 채널을 붙여 구분(류제성은 티스토리 구분값과 네이버 아이디가 같은 'rising-hills')
+    rows += [{**t, "ch": "티스토리", "blog": "tistory:" + str(t["blog"])} for t in tistory_all(tposts, team_posts, ())]
+    rows += [{**t, "ch": "네이버 블로그", "blog": "naver:" + str(t["blog"])} for t in nposts]
+    # 1) 채널마다 최신 1편은 꼭 보이게(홈페이지 칼럼이 밀려 안 보이는 일 방지)  2) 남은 칸은 최신순(채널당 최대 2편)
+    cand = naver_pick(rows, None, per_blog=2, limit=10**6)
+    key = lambda t: (t.get("ts") or t.get("date") or "", t["url"])
+    first, rest, seen = [], [], set()
+    for t in cand:
+        (rest if t["blog"] in seen else first).append(t)
+        seen.add(t["blog"])
+    pick = first[:limit]
+    pick += rest[:max(0, limit - len(pick))]
+    return sorted(pick, key=key, reverse=True)
+
+
+def home_latest(posts, tposts, team_posts, nposts=(), limit=12):
+    out = []
+    for t in home_pick(posts, tposts, team_posts, nposts, limit):
+        ext = ' rel="noopener"' if t["url"].startswith("http") else ""
+        short = CATS[t["category"]]["short"] if t.get("category") in CATS else "COLUMN"
+        out.append(f"""<a class="card" href="{e(t['url'])}"{ext}>
+  <span class="card-cat">{short} · {e(t['name'])} · {t['ch']}</span>
+  <h3>{e(t['title'])}</h3>
+  <p>{e(t['description'])}</p>
+  <span class="card-date">{fmt_date(t['date']) if t.get('date') else ''}</span>
+</a>""")
+    return "".join(out)
+
 
 def team_section(team_posts, cat_key=None, limit=6, title="라이징힐즈 팀 칼럼"):
     """직원 블로그 개별 글 링크(본문 복제 없음). 직원이 없거나 글이 없으면 아무것도 안 그림."""
@@ -860,7 +885,7 @@ def main():
     # 홈 화면 '최신 칼럼' 섹션 갱신 (표시용 주석 사이를 교체)
     idx = DIST / "index.html"
     s = idx.read_text(encoding="utf-8")
-    latest = home_latest(posts, tposts, team_posts) or '<p class="empty">곧 첫 칼럼이 올라옵니다.</p>'
+    latest = home_latest(posts, tposts, team_posts, naver[1]) or '<p class="empty">곧 첫 칼럼이 올라옵니다.</p>'
     s2 = re.sub(r"(<!-- LATEST_INSIGHTS_START -->).*?(<!-- LATEST_INSIGHTS_END -->)",
                 lambda m: m.group(1) + latest + m.group(2), s, flags=re.S)
     if s2 != s:

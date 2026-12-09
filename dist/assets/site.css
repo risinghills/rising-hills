@@ -267,3 +267,9 @@ body:has(.quick-cta) footer { padding-bottom: 110px; }
   body:has(.quick-cta) .scroll-cue { bottom: 92px; }
 }
 @media (prefers-reduced-motion: reduce) { .quick-cta a { transition: none; } .quick-cta a:hover { transform: none; } }
+
+/* 메인 '최신 칼럼' — 모든 채널 최대 12장(2026-12-09). 휴대폰은 옆으로 넘겨 보기 */
+@media (max-width: 760px) {
+  .latest-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
+  .latest-grid .card { scroll-snap-align: start; }
+}
