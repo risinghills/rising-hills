@@ -900,6 +900,12 @@ def main():
     for p in posts:
         write(f"/insights/{p['slug']}/", article_page(p, posts, tposts, team_posts))
         urls.append((f"/insights/{p['slug']}/", iso(p.get("updated", p["date"]))))
+    # 공개 대상이 아닌 칼럼(초안·공개 시각 전·삭제)의 예전 글 페이지가 남지 않게 지운다(칼럼 원고가 있는 slug 폴더만 대상)
+    live = {p["slug"] for p in posts}
+    known = {load(f).get("slug") for f in (CONTENT / "insights").glob("*.md")}
+    for d in (DIST / "insights").iterdir():
+        if d.is_dir() and d.name not in live and d.name in known:
+            shutil.rmtree(d)
     write("/insights/", list_page(posts, tposts=tposts, team_posts=team_posts, naver=naver, staff=staff))
     urls.append(("/insights/", latest))
     for path, page_html, d in team_pages(staff, team_posts):
