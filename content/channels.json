@@ -63,6 +63,12 @@
       "home": "https://blog.naver.com/rising_hills"
     },
     {
+      "id": "",
+      "name": "최훈희",
+      "role": "브랜드전략 본부 총괄",
+      "home": ""
+    },
+    {
       "id": "rising-hills",
       "name": "류제성",
       "role": "퍼포먼스마케팅 본부 총괄",
@@ -73,13 +79,7 @@
       "name": "유경열",
       "role": "마케팅전략 본부 총괄",
       "home": "https://blog.naver.com/ky2370"
-    },
-    {
-      "id": "",
-      "name": "최훈희",
-      "role": "브랜드전략 본부 총괄",
-      "home": ""
     }
   ],
-  "_설명_naver_blogs": "네이버 블로그 칸(/insights/ '블로그 칼럼 최신 글'). id 가 빈 칸이면 '블로그 개설 예정'으로 칸만 보임 — 블로그를 만들면 id·home 만 채우면 다음 자동 반영(15분 이내)부터 글이 실림. tools/sync_naver.py 가 읽음."
+  "_설명_naver_blogs": "네이버 블로그 칸(/insights/ '블로그 칼럼 최신 글'). id 가 빈 칸이면 '블로그 개설 예정'으로 칸만 보임 — 블로그를 만들면 id·home 만 채우면 다음 자동 반영(5분 안팎)부터 글이 실림. 순서는 이 목록 순서(대표 지정: 신동화·최훈희·류제성·유경열). tools/sync_naver.py 가 읽음."
 }

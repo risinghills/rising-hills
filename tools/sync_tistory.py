@@ -6,7 +6,8 @@ usage: python tools/sync_tistory.py
 - 본문은 복제하지 않는다. 제목·주소·분야·날짜·짧은 소개(첫 문단 110자 내외)만 저장한다.
 - 출력: changed / unchanged / kept(실패 시 기존 유지)
 """
-import json, re, html, pathlib, urllib.request, email.utils, sys
+import json, re, html, pathlib, urllib.request, email.utils, sys, datetime
+KST = datetime.timezone(datetime.timedelta(hours=9))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "content" / "tistory_posts.json"
@@ -58,10 +59,11 @@ def main():
         if not re.fullmatch(r"https://risinghills\.tistory\.com/\d+", url) or cat not in CAT_KEY:
             continue
         try:
-            date = email.utils.parsedate_to_datetime(tag("pubDate")).date().isoformat()
+            dtm = email.utils.parsedate_to_datetime(tag("pubDate")).astimezone(KST)
+            date, ts = dtm.date().isoformat(), dtm.isoformat(timespec="seconds")
         except Exception:
-            date = ""
-        posts.append({"url": url, "title": tag("title"), "category": CAT_KEY[cat], "date": date,
+            date, ts = "", ""
+        posts.append({"url": url, "title": tag("title"), "category": CAT_KEY[cat], "date": date, "ts": ts,
                       "description": blurb(tag("description"))})
     if not posts:
         print("kept (RSS에 글 없음)")

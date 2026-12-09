@@ -417,8 +417,8 @@ def load_naver():
 
 
 def naver_pick(nposts, cat_key=None, per_blog=2, limit=6):
-    """블로그 칼럼 칸에 보일 글: 블로그마다 최신 per_blog 편 → 날짜순 최대 limit 장(한 블로그가 칸을 독차지하지 않게).
-    18:00 검수(daily_site_audit.py)도 이 규칙으로 기대 목록을 만든다."""
+    """칼럼 칸(티스토리·네이버 블로그 공통)에 보일 글: 블로그마다 최신 per_blog 편 → 발행 시각 최신순 최대 limit 장
+    (한 블로그가 칸을 독차지하지 않게). 글마다 'blog' 키 필요. 18:00 검수(daily_site_audit.py)도 이 규칙으로 기대 목록을 만든다."""
     pool = [t for t in nposts if not cat_key or t.get("category") == cat_key]
     pool.sort(key=lambda t: (t.get("ts") or t.get("date") or "", t["url"]), reverse=True)   # 같은 날은 발행 시각순
     seen, out = {}, []
@@ -427,6 +427,44 @@ def naver_pick(nposts, cat_key=None, per_blog=2, limit=6):
             seen[t["blog"]] = seen.get(t["blog"], 0) + 1
             out.append(t)
     return out[:limit]
+
+
+def dir_list(entries, aria, kind):
+    """칸 아래 바로가기 줄. entries = [(이름, 직함, 주소)] — 주소가 비면 '개설 예정'."""
+    lis = "".join(
+        f'<li><a href="{e(u)}" rel="noopener"><b>{e(n)}</b> {e(r)} {kind} →</a></li>' if u
+        else f'<li class="soon"><b>{e(n)}</b> {e(r)} {kind} <span>개설 예정</span></li>'
+        for n, r, u in entries)
+    return f'<ul class="blog-dir" aria-label="{e(aria)}">{lis}</ul>'
+
+
+def tistory_all(tposts, team_posts, staff):
+    """신동화 티스토리 + 직원 티스토리를 한 칸용 목록으로(blog 키 = 블로그 구분). 검수도 같은 함수를 쓴다."""
+    rows = [{**t, "blog": "ceo", "name": "신동화"} for t in tposts]
+    rows += [{**t, "blog": t.get("slug")} for t in team_posts]
+    return rows
+
+
+def tistory_dir(staff):
+    """티스토리 바로가기: 신동화 → 직원(channels.json staff 순서: 최훈희·류제성·유경열)."""
+    return [("신동화", "총괄 이사", "https://risinghills.tistory.com/")] + \
+        [(x["name"], f"{x.get('dept', '')} {x.get('title', '')}".strip(), x.get("tistory", "")) for x in staff]
+
+
+def tistory_all_section(tposts, team_posts, staff, cat_key=None, title="티스토리 칼럼 최신 글"):
+    """/insights/ 티스토리 칸(2026-12-09 대표 지시: 신동화 티스토리 + 팀 칼럼을 한 칸으로, 아래 바로가기 줄)."""
+    items = naver_pick(tistory_all(tposts, team_posts, staff), cat_key)
+    if cat_key and not items:
+        return ""
+    cards = "".join(f"""<a class="card" href="{e(t['url'])}" rel="noopener">
+  <span class="card-cat">{CATS[t['category']]['short'] if t.get('category') in CATS else 'TISTORY'} · {e(t['name'])} · 티스토리</span>
+  <h3>{e(t['title'])}</h3>
+  <p>{e(t['description'])}</p>
+  <span class="card-date">{fmt_date(t['date']) if t.get('date') else ''}</span>
+</a>""" for t in items)
+    grid = f'<div class="card-grid">{cards}</div>' if cards else '<p class="empty">곧 첫 칼럼이 올라옵니다.</p>'
+    return (f'<section class="related tistory-posts"><h2>{e(title)}</h2>{grid}'
+            f'{dir_list(tistory_dir(staff), "라이징힐즈 티스토리 바로가기", "티스토리")}</section>')
 
 
 def naver_section(blogs, nposts, cat_key=None, title="블로그 칼럼 최신 글"):
@@ -443,12 +481,9 @@ def naver_section(blogs, nposts, cat_key=None, title="블로그 칼럼 최신 �
   <span class="card-date">{fmt_date(t['date']) if t.get('date') else ''}</span>
 </a>""" for t in items)
     grid = f'<div class="card-grid">{cards}</div>' if cards else '<p class="empty">곧 첫 블로그 글이 올라옵니다.</p>'
-    links = "".join(
-        f'<li><a href="{e(b["home"])}" rel="noopener"><b>{e(b["name"])}</b> {e(b.get("role", ""))} 블로그 →</a></li>' if b.get("id") and b.get("home")
-        else f'<li class="soon"><b>{e(b["name"])}</b> {e(b.get("role", ""))} 블로그 <span>개설 예정</span></li>'
-        for b in blogs)
-    return (f'<section class="related naver-posts"><h2>{e(title)}</h2>{grid}'
-            f'<ul class="blog-dir" aria-label="라이징힐즈 네이버 블로그 바로가기">{links}</ul></section>')
+    links = dir_list([(b["name"], b.get("role", ""), b["home"] if b.get("id") and b.get("home") else "") for b in blogs],
+                     "라이징힐즈 네이버 블로그 바로가기", "블로그")
+    return f'<section class="related naver-posts"><h2>{e(title)}</h2>{grid}{links}</section>'
 
 
 def role_of(x):
@@ -536,7 +571,7 @@ def team_pages(staff, team_posts):
     return out
 
 
-def list_page(posts, cat_key=None, tposts=(), team_posts=(), naver=((), ())):
+def list_page(posts, cat_key=None, tposts=(), team_posts=(), naver=((), ()), staff=()):
     if cat_key:
         cat = CATS[cat_key]
         path = f"/insights/topic/{cat_key}/"
@@ -578,8 +613,7 @@ def list_page(posts, cat_key=None, tposts=(), team_posts=(), naver=((), ())):
       </section>
       <nav class="chips" aria-label="분야">{''.join(chips)}</nav>
       <div class="card-grid" id="post-list">{cards}</div>
-      {tistory_section(tposts, cat_key)}
-      {team_section(team_posts, cat_key)}
+      {tistory_all_section(tposts, team_posts, staff, cat_key)}
       {naver_section(naver[0], naver[1], cat_key)}
       {cta_box(cat_key)}
     </main>
@@ -803,7 +837,7 @@ def main():
     for p in posts:
         write(f"/insights/{p['slug']}/", article_page(p, posts, tposts, team_posts))
         urls.append((f"/insights/{p['slug']}/", iso(p.get("updated", p["date"]))))
-    write("/insights/", list_page(posts, tposts=tposts, team_posts=team_posts, naver=naver))
+    write("/insights/", list_page(posts, tposts=tposts, team_posts=team_posts, naver=naver, staff=staff))
     urls.append(("/insights/", latest))
     for path, page_html, d in team_pages(staff, team_posts):
         write(path, page_html)
