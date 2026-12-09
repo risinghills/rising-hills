@@ -209,3 +209,33 @@ footer { padding: 38px clamp(22px, 4vw, 68px) 32px; color: #8a8d87; background: 
 .nav-item.open .nav-sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .nav-item.force-closed:not(.open) .nav-sub { opacity: 0; visibility: hidden; }
 .nav-item { align-items: center; }
+
+/* 메인 화면 광고주 후기 흐름(2026-12-09) */
+.voices { background: #e9e8e2; padding: clamp(70px, 9vw, 120px) 0 clamp(56px, 7vw, 90px); overflow: hidden; }
+.voices-head { padding: 0 clamp(22px, 4vw, 68px); margin-bottom: 34px; }
+.voices-head .section-label { margin: 0 0 16px; }
+.voices-head h2 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 56px); letter-spacing: -.04em; line-height: 1.05; }
+.voices-head p { margin: 0; color: #5c5f59; font-size: 15px; }
+.voice-row { overflow: hidden; padding: 8px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.voice-track { display: flex; width: max-content; animation: voices-left 70s linear infinite; }
+.voice-dup { display: flex; }
+.voice-row.to-right .voice-track { animation-name: voices-right; animation-duration: 80s; }
+.voice-row:hover .voice-track, .voice-row:focus-within .voice-track, .voices.paused .voice-track { animation-play-state: paused; }
+@keyframes voices-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes voices-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.voice-card { position: relative; flex: 0 0 auto; width: 300px; margin-right: 16px; padding: 18px 20px 16px; border-radius: 18px; background: #fff; color: #111; box-shadow: 0 8px 22px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 10px; transition: transform .2s, box-shadow .2s; }
+.voice-card:hover, .voice-card:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.12); }
+.voice-card::before { content: ""; position: absolute; left: 22px; top: -7px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
+.voice-card p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.voice-tag { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #fee500; color: #3a1d1d; font-size: 12px; font-weight: 700; }
+.voice-src { margin-top: auto; font-size: 12px; color: #df141b; font-weight: 600; }
+.voices-foot { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; padding: 26px clamp(22px, 4vw, 68px) 0; font-size: 14px; }
+.voices-foot a { font-weight: 700; border-bottom: 2px solid #df141b; padding-bottom: 2px; }
+.voices-pause { padding: 8px 16px; border: 1px solid rgba(0,0,0,.25); border-radius: 999px; background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
+.voices-pause:hover, .voices-pause:focus-visible { border-color: #df141b; color: #df141b; }
+@media (max-width: 760px) { .voice-card { width: 250px; } .voices-head h2 { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .voice-track { animation: none; }
+  .voice-row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .voice-dup { display: none; }
+}

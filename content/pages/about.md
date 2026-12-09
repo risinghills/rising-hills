@@ -58,7 +58,7 @@ jsonld:
 
 ## 총괄 이사 신동화 ㅣ Shin Dong Hwa {#shin-dong-hwa}
 
-라이징힐즈 총괄 이사이며, 이 홈페이지 칼럼의 글쓴이입니다.
+라이징힐즈 총괄 이사이며, 이 홈페이지 칼럼과 티스토리 블로그 [라이징힐즈 마케팅 인사이트](https://risinghills.tistory.com/)의 글쓴이입니다.
 
 ## 회사 정보
 

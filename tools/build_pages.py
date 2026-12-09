@@ -10,6 +10,7 @@ content/ 아래 마크다운(앞머리 YAML)을 읽어 dist/ 에 정적 HTML을 
 import datetime as dt
 import html
 import json
+import shutil
 import pathlib
 import re
 import sys
@@ -99,6 +100,7 @@ def head(title, desc, path, jsonld, og_type="website", extra=""):
 # 상단 메뉴의 하위 메뉴(마우스를 올리면 펼침). 페이지 안 탭(sub_tabs)도 같은 목록을 쓴다.
 SUBNAV = {
     "/about/": [("/about/", "회사 소개"), ("/team/", "라이징힐즈 팀")],
+    "/cases/": [("/cases/", "관리 사례"), ("/cases/reviews/", "광고주 후기")],
 }
 
 
@@ -605,6 +607,99 @@ def team_plan(staff):
     return len(out["items"])
 
 
+
+# ── 광고주 후기(content/reviews.json → /cases/reviews/ + 메인 화면 흐르는 후기) ──────────────
+REVIEW_NOTE = ("라이징힐즈 마케팅 서비스를 이용한 광고주와 담당자의 카카오톡 대화 중 일부입니다. "
+               "이름·프로필 사진·매장명·지역·순위 보고 화면 등 광고주를 알아볼 수 있는 정보는 가렸고, "
+               "카드 문구는 대화에서 발췌했습니다(생략한 부분은 … 로 표시). "
+               "개별 광고주의 당시 경험이며, 일반적인 성과나 앞으로의 순위·문의·매출을 보장하지 않습니다.")
+HOME_REVIEW_NOTE = ("광고주와 나눈 카카오톡 대화에서 발췌했습니다(생략은 … 로 표시). 광고주 정보는 가렸으며, "
+                    "개별 광고주의 당시 경험으로 같은 결과를 보장하지 않습니다.")
+
+
+def load_reviews():
+    f = CONTENT / "reviews.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text(encoding="utf-8"))
+    if d.get("publish") is not True:   # 게시 스위치: 광고주 동의·대가 확인 전에는 false
+        return None
+    ids = set()
+    for r in d["items"]:
+        for k in ("id", "img", "industry", "quote", "w", "h"):
+            if not r.get(k):
+                raise SystemExit(f"reviews: {k} 없음 → {r.get('id')}")
+        if r["id"] in ids or not (DIST / r["img"].lstrip("/")).exists():
+            raise SystemExit(f"reviews: 중복 id 또는 이미지 없음 → {r['id']}")
+        ids.add(r["id"])
+    return d
+
+
+def review_meta(r):
+    return " · ".join(x for x in (r["industry"], "플레이스 마케팅" if r.get("service") == "place" else "", r.get("period", "")) if x)
+
+
+LIGHTBOX = """<dialog class="lightbox" id="lightbox" aria-label="후기 크게 보기"><form method="dialog"><button class="lightbox-close" aria-label="닫기">닫기 ✕</button></form><img alt="" /></dialog>
+<script>(()=>{const d=document.getElementById('lightbox');if(!d)return;const im=d.querySelector('img');
+document.querySelectorAll('[data-full]').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.full;im.alt=b.dataset.alt||'';d.showModal();}));
+d.addEventListener('click',ev=>{if(ev.target===d)d.close();});})();</script>"""
+
+
+def reviews_page(d):
+    path = "/cases/reviews/"
+    items = [("홈", "/"), ("관리 사례", "/cases/"), ("광고주 후기", path)]
+    title = "광고주 후기 | 카카오톡 실제 대화 | 라이징힐즈 플레이스 마케팅"
+    desc = "라이징힐즈 광고주가 보낸 카카오톡 후기. 맛집·카페·미용실 등 플레이스 상위노출 관리 광고주와의 실제 대화 일부를, 광고주를 알아볼 수 있는 정보는 가리고 소개합니다."
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "라이징힐즈 광고주 후기", "url": SITE + path,
+           "description": desc, "publisher": {"@id": ORG_ID}, "inLanguage": "ko-KR"}, breadcrumb_ld(items)]
+    cards = "".join(f"""<figure class="review-card" id="{e(r['id'])}">
+  <button type="button" class="review-open" data-full="{e(r['img'])}" data-alt="{e(r['industry'])} 광고주 카카오톡 후기 원문(정보 가림)" aria-label="{e(r['industry'])} 광고주 후기 크게 보기">
+    <img src="{e(r['img'])}" width="{r['w']}" height="{r['h']}" loading="lazy" alt="{e(r['industry'])} 광고주 카카오톡 대화 화면: {e(r['quote'][:60])}" />
+  </button>
+  <figcaption><p class="review-quote">“{e(r['quote'])}”</p><p class="review-meta">{e(review_meta(r))}</p></figcaption>
+</figure>""" for r in d["items"])
+    out = head(title, desc, path, ld) + header("/cases/reviews/")
+    out += f"""    <main class="article-wrap page-reviews">
+      {crumbs_html(items)}
+      {sub_tabs("/cases/", path)}
+      <article class="article">
+        <p class="kicker">CASES · CLIENT REVIEWS</p>
+        <h1>광고주 후기</h1>
+        <p class="lead">순위 보고를 받은 광고주가 보낸 말입니다. 화면을 누르면 정보를 가린 대화 화면을 크게 볼 수 있습니다.</p>
+        <p class="review-notice">{e(REVIEW_NOTE)}</p>
+        <div class="review-grid">{cards}</div>
+        <p class="review-notice">일자별 순위 기록은 <a href="/cases/">관리 사례</a>에서 볼 수 있습니다.</p>
+      </article>
+      {cta_box("place")}
+    </main>
+{LIGHTBOX}
+"""
+    return out + FOOTER
+
+
+def home_reviews(d):
+    """메인 화면 '광고주 후기' 흐르는 두 줄(윗줄 왼쪽, 아랫줄 오른쪽). 글자는 HTML 로(검색·AI가 읽을 수 있게)."""
+    by = {r["id"]: r for r in d["items"]}
+    pick = [by[i] for i in d.get("home_pick", []) if i in by] or d["items"][:12]
+    half = (len(pick) + 1) // 2
+    def row(rs, cls):
+        one = "".join(f'<a class="voice-card" href="/cases/reviews/#{e(r["id"])}"><span class="voice-tag">{e(r["industry"])}</span>'
+                      f'<p>“{e(r["quote"])}”</p><span class="voice-src">{e(r["period"]) + " · " if r.get("period") else ""}카카오톡 화면 보기 →</span></a>' for r in rs)
+        dup = one.replace('<a class="voice-card"', '<a class="voice-card" tabindex="-1"')
+        return f'<div class="voice-row {cls}"><div class="voice-track">{one}<div class="voice-dup" aria-hidden="true">{dup}</div></div></div>'
+    return f"""<section class="voices" id="reviews" aria-labelledby="voices-title">
+        <div class="voices-head">
+          <div class="section-label">Client voices</div>
+          <h2 id="voices-title">광고주가 직접 보낸 말</h2>
+          <p>{e(HOME_REVIEW_NOTE)}</p>
+        </div>
+        {row(pick[:half], "to-left")}
+        {row(pick[half:], "to-right")}
+        <div class="voices-foot"><button type="button" class="voices-pause" aria-pressed="false">흐름 멈춤</button><a href="/cases/reviews/">광고주 후기 전체 보기 →</a></div>
+        <script>(()=>{{const s=document.querySelector('.voices');const b=s&&s.querySelector('.voices-pause');b&&b.addEventListener('click',()=>{{const p=s.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.textContent=p?'다시 흐르게':'흐름 멈춤';}});}})();</script>
+      </section>"""
+
+
 def main():
     posts = [load(p) for p in sorted((CONTENT / "insights").glob("*.md"))]
     posts = [p for p in posts if not p.get("draft")]
@@ -614,6 +709,11 @@ def main():
         assert p["category"] in CATS, p["_src"]
     posts.sort(key=lambda p: (iso(p["date"]), p["slug"]), reverse=True)
     pages = [load(p) for p in sorted((CONTENT / "pages").glob("*.md"))]
+    rv = load_reviews()
+    if not rv:   # 후기 비공개: 메뉴·탭·연결 문장 모두 뺌
+        SUBNAV.pop("/cases/", None)
+        for pg in pages:
+            pg["_body"] = re.sub(r"<!--REVIEWS_LINK-->.*?<!--/REVIEWS_LINK-->", "", pg["_body"], flags=re.S)
 
     # 사이트맵 날짜는 '내용이 실제로 바뀐 날'(가장 최근 글 날짜)로 고정 — 날마다 빌드해도 내용이 같으면 파일이 바뀌지 않음
     latest = max([iso(p.get("updated", p["date"])) for p in posts] + [t["date"] for t in list(tposts) + list(team_posts) if t.get("date")])
@@ -629,6 +729,11 @@ def main():
     for pg in pages:
         write(pg["path"], plain_page(pg, posts))
         urls.append((pg["path"], iso(pg.get("updated") or pg.get("date") or dt.date.today())))
+    if rv:
+        write("/cases/reviews/", reviews_page(rv))
+        urls.append(("/cases/reviews/", rv.get("updated", "2026-12-09")))
+    elif (DIST / "cases" / "reviews").exists():
+        shutil.rmtree(DIST / "cases" / "reviews")
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d in urls:
@@ -642,6 +747,14 @@ def main():
     latest = "".join(card(p) for p in posts[:3]) or '<p class="empty">곧 첫 칼럼이 올라옵니다.</p>'
     s2 = re.sub(r"(<!-- LATEST_INSIGHTS_START -->).*?(<!-- LATEST_INSIGHTS_END -->)",
                 lambda m: m.group(1) + latest + m.group(2), s, flags=re.S)
+    if s2 != s:
+        idx.write_text(s2, encoding="utf-8", newline="\n")
+    s = idx.read_text(encoding="utf-8")
+    s2 = re.sub(r"(<!-- REVIEWS_START -->).*?(<!-- REVIEWS_END -->)", lambda m: m.group(1) + (home_reviews(rv) if rv else "") + m.group(2), s, flags=re.S)
+    cases_plain = '<a href="/cases/">CASES</a>'
+    cases_sub = ('<div class="nav-item"><a href="/cases/">CASES</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sub-cases" aria-label="CASES 하위 메뉴"><span aria-hidden="true">▾</span></button>'
+                 '<div class="nav-sub" id="sub-cases"><a href="/cases/">관리 사례</a><a href="/cases/reviews/">광고주 후기</a></div></div>')
+    s2 = s2.replace(cases_sub, cases_plain) if not rv else (s2 if cases_sub in s2 else s2.replace(cases_plain, cases_sub, 1))
     if s2 != s:
         idx.write_text(s2, encoding="utf-8", newline="\n")
     n_plan = team_plan(staff)
