@@ -629,11 +629,11 @@ def team_plan(staff):
 
 
 # ── 광고주 후기(content/reviews.json → /cases/reviews/ + 메인 화면 흐르는 후기) ──────────────
-REVIEW_NOTE = ("라이징힐즈 마케팅 서비스를 이용한 광고주와 담당자의 카카오톡 대화 중 일부로, 광고주의 게시 동의를 받아 소개합니다(후기 작성 대가 없음). "
-               "이름·프로필 사진·매장명·지역·순위 보고 화면 등 광고주를 알아볼 수 있는 정보는 가렸고, "
-               "카드 문구는 대화에서 발췌했습니다(생략한 부분은 … 로 표시). "
+REVIEW_NOTE = ("라이징힐즈 마케팅 서비스를 이용한 광고주와 담당자의 카카오톡 대화 화면으로, 광고주의 게시 동의를 받아 소개합니다(후기 작성 대가 없음). "
+               "매장명 등 일부 정보는 광고주 요청에 따라 가렸고, 카드 문구는 대화에서 발췌했습니다(생략한 부분은 … 로 표시). "
+               "날짜는 대화 화면에 표시된 날짜이며, 날짜 표시가 없는 화면은 순위표 날짜로 연·월만 적었습니다. 최신순으로 정렬했습니다. "
                "개별 광고주의 당시 경험이며, 일반적인 성과나 앞으로의 순위·문의·매출을 보장하지 않습니다.")
-HOME_REVIEW_NOTE = ("광고주의 게시 동의를 받아 카카오톡 대화에서 발췌했습니다(후기 대가 없음, 생략은 … 로 표시). 광고주 정보는 가렸으며, "
+HOME_REVIEW_NOTE = ("광고주의 게시 동의를 받은 실제 카카오톡 대화입니다(후기 대가 없음, 최신순, 생략은 … 로 표시). "
                     "개별 광고주의 당시 경험으로 같은 결과를 보장하지 않습니다.")
 
 
@@ -646,7 +646,7 @@ def load_reviews():
         return None
     ids = set()
     for r in d["items"]:
-        for k in ("id", "img", "industry", "quote", "w", "h"):
+        for k in ("id", "img", "quote", "w", "h"):
             if not r.get(k):
                 raise SystemExit(f"reviews: {k} 없음 → {r.get('id')}")
         if r["id"] in ids or not (DIST / r["img"].lstrip("/")).exists():
@@ -656,7 +656,16 @@ def load_reviews():
 
 
 def review_meta(r):
-    return " · ".join(x for x in (r["industry"], "플레이스 마케팅" if r.get("service") == "place" else "", r.get("period") or "작성 시기 미표기") if x)
+    return " · ".join(x for x in (r.get("kind") or "", r.get("industry") or "", "플레이스 마케팅" if r.get("service") == "place" else "", r.get("period") or "날짜 미표기") if x)
+
+
+def review_label(r):
+    return r.get("industry") or "플레이스 관리"
+
+
+def review_q(r):
+    q = r["quote"]
+    return q if q.startswith("(") else f"“{q}”"
 
 
 LIGHTBOX = """<dialog class="lightbox" id="lightbox" aria-label="후기 크게 보기"><form method="dialog"><button class="lightbox-close" aria-label="닫기">닫기 ✕</button></form><img alt="" /></dialog>
@@ -669,14 +678,14 @@ def reviews_page(d):
     path = "/cases/reviews/"
     items = [("홈", "/"), ("관리 사례", "/cases/"), ("광고주 후기", path)]
     title = "광고주 후기 | 카카오톡 실제 대화 | 라이징힐즈 플레이스 마케팅"
-    desc = "라이징힐즈 광고주가 보낸 카카오톡 후기. 맛집·카페·미용실 등 플레이스 상위노출 관리 광고주와의 실제 대화 일부를, 광고주를 알아볼 수 있는 정보는 가리고 소개합니다."
+    desc = f"라이징힐즈 광고주와 나눈 카카오톡 대화 {len(d['items'])}개 화면. 맛집·카페·병의원·학원 등 플레이스 상위노출 관리 광고주와의 실제 대화 화면을 게시 동의를 받아 최신순으로 소개합니다."
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "라이징힐즈 광고주 후기", "url": SITE + path,
            "description": desc, "publisher": {"@id": ORG_ID}, "inLanguage": "ko-KR"}, breadcrumb_ld(items)]
     cards = "".join(f"""<figure class="review-card" id="{e(r['id'])}">
-  <button type="button" class="review-open" data-full="{e(r['img'])}" data-alt="{e(r['industry'])} 광고주 카카오톡 후기 원문(정보 가림)" aria-label="{e(r['industry'])} 광고주 후기 크게 보기">
-    <img src="{e(r['img'])}" width="{r['w']}" height="{r['h']}" loading="lazy" alt="{e(r['industry'])} 광고주 카카오톡 대화 화면: {e(r['quote'][:60])}" />
+  <button type="button" class="review-open" data-full="{e(r['img'])}" data-alt="{e(review_label(r))} 광고주 카카오톡 후기 원문" aria-label="{e(review_label(r))} 광고주 후기 크게 보기">
+    <img src="{e(r['img'])}" width="{r['w']}" height="{r['h']}" loading="lazy" alt="{e(review_label(r))} 광고주 카카오톡 대화 화면: {e(r['quote'][:60])}" />
   </button>
-  <figcaption><p class="review-quote">“{e(r['quote'])}”</p><p class="review-meta">{e(review_meta(r))}</p></figcaption>
+  <figcaption><p class="review-quote">{e(review_q(r))}</p><p class="review-meta">{e(review_meta(r))}</p></figcaption>
 </figure>""" for r in d["items"])
     out = head(title, desc, path, ld) + header("/cases/reviews/")
     out += f"""    <main class="article-wrap page-reviews">
@@ -685,7 +694,7 @@ def reviews_page(d):
       <article class="article">
         <p class="kicker">CASES · CLIENT REVIEWS</p>
         <h1>광고주 후기</h1>
-        <p class="lead">순위 보고를 받은 광고주가 보낸 말입니다. 화면을 누르면 정보를 가린 대화 화면을 크게 볼 수 있습니다.</p>
+        <p class="lead">광고주와 나눈 카카오톡 대화 {len(d['items'])}개 화면(상담·진행·성과 보고)을 최신순으로 모았습니다. 화면을 누르면 크게 볼 수 있습니다.</p>
         <p class="review-notice">{e(REVIEW_NOTE)}</p>
         <div class="review-grid">{cards}</div>
         <p class="review-notice">일자별 순위 기록은 <a href="/cases/">관리 사례</a>에서 볼 수 있습니다.</p>
@@ -698,15 +707,17 @@ def reviews_page(d):
 
 
 def home_reviews(d):
-    """메인 화면 '광고주 후기' 흐르는 두 줄(윗줄 왼쪽, 아랫줄 오른쪽). 글자는 HTML 로(검색·AI가 읽을 수 있게)."""
-    by = {r["id"]: r for r in d["items"]}
-    pick = [by[i] for i in d.get("home_pick", []) if i in by] or d["items"][:12]
+    """메인 화면 '광고주 후기' 흐르는 두 줄 — 받은 후기 전부, 최신순(윗줄이 최신). 카톡 화면 썸네일 + 글자(검색·AI가 읽을 수 있게)."""
+    pick = d["items"]
     half = (len(pick) + 1) // 2
     def row(rs, cls):
-        one = "".join(f'<a class="voice-card" href="/cases/reviews/#{e(r["id"])}"><span class="voice-tag">{e(r["industry"])}</span>'
-                      f'<p>“{e(r["quote"])}”</p><span class="voice-src">{e(r["period"]) + " · " if r.get("period") else ""}카카오톡 화면 보기 →</span></a>' for r in rs)
-        dup = one.replace('<a class="voice-card"', '<a class="voice-card" tabindex="-1"')
-        return f'<div class="voice-row {cls}"><div class="voice-track">{one}<div class="voice-dup" aria-hidden="true">{dup}</div></div></div>'
+        one = "".join(f'<a class="voice-card" href="/cases/reviews/#{e(r["id"])}">'
+                      + (f'<img class="voice-shot" src="{e(r["thumb"])}" width="{r["tw"]}" height="{r["th"]}" loading="lazy" decoding="async" alt="" />' if r.get("thumb") else "")
+                      + f'<span class="voice-tag">{e(review_label(r))}</span>'
+                      f'<p>{e(review_q(r))}</p><span class="voice-src">{e(r.get("period") or "날짜 미표기")} · 카카오톡 화면 보기 →</span></a>' for r in rs)
+        dup = one.replace('<a class="voice-card"', '<a class="voice-card" tabindex="-1"').replace('loading="lazy"', 'loading="lazy" data-dup="1"')
+        sec = max(70, round(len(rs) * 5.5))
+        return f'<div class="voice-row {cls}"><div class="voice-track" style="animation-duration:{sec}s">{one}<div class="voice-dup" aria-hidden="true">{dup}</div></div></div>'
     return f"""<section class="voices" id="reviews" aria-labelledby="voices-title">
         <div class="voices-head">
           <div class="section-label">Client voices</div>
@@ -715,7 +726,7 @@ def home_reviews(d):
         </div>
         {row(pick[:half], "to-left")}
         {row(pick[half:], "to-right")}
-        <div class="voices-foot"><button type="button" class="voices-pause" aria-pressed="false">흐름 멈춤</button><a href="/cases/reviews/">광고주 후기 전체 보기 →</a></div>
+        <div class="voices-foot"><button type="button" class="voices-pause" aria-pressed="false">흐름 멈춤</button><a href="/cases/reviews/">광고주 카카오톡 {len(pick)}개 화면 전체 보기 →</a></div>
         <script>(()=>{{const s=document.querySelector('.voices');const b=s&&s.querySelector('.voices-pause');b&&b.addEventListener('click',()=>{{const p=s.classList.toggle('paused');b.setAttribute('aria-pressed',p);b.textContent=p?'다시 흐르게':'흐름 멈춤';}});}})();</script>
       </section>"""
 

@@ -227,13 +227,14 @@ footer { padding: 38px clamp(22px, 4vw, 68px) 32px; color: #8a8d87; background: 
 .voice-card:hover, .voice-card:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.12); }
 .voice-card::before { content: ""; position: absolute; left: 22px; top: -7px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
 .voice-card p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.voice-shot { display: block; width: 100%; height: 230px; object-fit: cover; object-position: center top; border-radius: 12px; background: #b2c7d9; }
 .voice-tag { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #fee500; color: #3a1d1d; font-size: 12px; font-weight: 700; }
 .voice-src { margin-top: auto; font-size: 12px; color: #df141b; font-weight: 600; }
 .voices-foot { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; padding: 26px clamp(22px, 4vw, 68px) 0; font-size: 14px; }
 .voices-foot a { font-weight: 700; border-bottom: 2px solid #df141b; padding-bottom: 2px; }
 .voices-pause { padding: 8px 16px; border: 1px solid rgba(0,0,0,.25); border-radius: 999px; background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
 .voices-pause:hover, .voices-pause:focus-visible { border-color: #df141b; color: #df141b; }
-@media (max-width: 760px) { .voice-card { width: 250px; } .voices-head h2 { font-size: 32px; } }
+@media (max-width: 760px) { .voice-card { width: 250px; } .voice-shot { height: 190px; } .voices-head h2 { font-size: 32px; } }
 @media (prefers-reduced-motion: reduce) {
   .voice-track { animation: none; }
   .voice-row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
