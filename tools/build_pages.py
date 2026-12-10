@@ -879,6 +879,49 @@ def home_reviews(d):
       </section>"""
 
 
+def write_rss(posts):
+    """홈페이지 자체 칼럼 RSS(dist/insights/rss.xml, 2026-12-10 네이버 서치어드바이저 RSS 제출용).
+    13:00 칼럼 발행의 허용 폴더(dist/insights/) 안에 둔다. 빌드 시각(lastBuildDate)은 넣지 않아 내용이 같으면 파일도 같다."""
+    import email.utils
+
+    def rfc(p):
+        t = dt.datetime.fromisoformat(pub_ts(p))
+        if t.tzinfo is None:   # 날짜만 있는 글은 그날 0시(한국 시각)
+            t = t.replace(tzinfo=dt.timezone(dt.timedelta(hours=9)))
+        return email.utils.format_datetime(t)
+
+    def full(p):   # 네이버 RSS 제출 요건: 본문 전체 공개(요약 + 본문 HTML, 사이트 안 주소는 절대 주소로)
+        body = md(p["_body"])
+        body = re.sub(r'(\s(?:href|src))="/(?!/)', lambda m: f'{m.group(1)}="{SITE}/', body)
+        lead = "".join(f"<li>{e(x)}</li>" for x in (p.get("summary") or []))
+        return (f"<p>{e(p.get('description') or '')}</p>" + (f"<ul>{lead}</ul>" if lead else "") + body)
+
+    items = []
+    for p in posts[:50]:   # posts 는 공개 시각 최신순
+        link = f"{SITE}/insights/{p['slug']}/"
+        items.append(
+            "    <item>\n"
+            f"      <title>{e(p['title'])}</title>\n"
+            f"      <link>{link}</link>\n"
+            f'      <guid isPermaLink="true">{link}</guid>\n'
+            f"      <pubDate>{rfc(p)}</pubDate>\n"
+            f"      <category>{e(CATS[p['category']]['name'])}</category>\n"
+            f"      <description>{e(full(p))}</description>\n"
+            "    </item>")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+           "  <channel>\n"
+           "    <title>라이징힐즈 RISING HILLS 인사이트</title>\n"
+           f"    <link>{SITE}/insights/</link>\n"
+           f'    <atom:link href="{SITE}/insights/rss.xml" rel="self" type="application/rss+xml" />\n'
+           "    <description>플레이스·스마트스토어·병의원·GEO 마케팅 실무 칼럼</description>\n"
+           "    <language>ko</language>\n"
+           + "\n".join(items) + ("\n" if items else "") +
+           "  </channel>\n</rss>\n")
+    (DIST / "insights").mkdir(parents=True, exist_ok=True)
+    (DIST / "insights" / "rss.xml").write_text(xml, encoding="utf-8", newline="\n")
+
+
 def main():
     posts = load_posts()
     tposts = load_tistory()
@@ -925,6 +968,7 @@ def main():
         sm.append(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>")
     sm.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
+    write_rss(posts)
 
     # 홈 화면 '최신 칼럼' 섹션 갱신 (표시용 주석 사이를 교체)
     idx = DIST / "index.html"
