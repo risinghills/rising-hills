@@ -7,6 +7,152 @@
     <description>플레이스·스마트스토어·병의원·GEO 마케팅 실무 칼럼</description>
     <language>ko</language>
     <item>
+      <title>병원 마케팅 일일 보고, 검색 캡처와 관리 시트가 다를 때 확인할 것</title>
+      <link>https://www.risinghills.co.kr/insights/medical-daily-capture-sheet-reconciliation/</link>
+      <guid isPermaLink="true">https://www.risinghills.co.kr/insights/medical-daily-capture-sheet-reconciliation/</guid>
+      <pubDate>Fri, 11 Dec 2026 16:30:00 +0900</pubDate>
+      <category>병의원 마케팅</category>
+      <description>&lt;p&gt;병원마케팅 일일 보고에서 검색 캡처와 관리 시트의 기록이 다르면 같은 키워드·관측일·계약 판정 조건으로 먼저 대조합니다. 캡처·시트 대조표와 확인 요청표로 자료 누락·기록 불일치·조건 불일치를 나눠 설명을 요청하세요.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;일일 보고의 검색 캡처는 그날 화면의 증빙이고, 관리 시트는 키워드별 노출 일자와 순위의 누적 기록입니다. 둘이 다르면 어느 쪽이 맞다고 정하기 전에 같은 키워드·같은 관측일·같은 판정 조건으로 대조합니다.&lt;/li&gt;&lt;li&gt;다른 이유는 자료 누락, 기록 불일치, 조건 불일치 세 가지로 나뉩니다. 캡처가 없다는 이유만으로 노출 실패를 확정하지 않고, 시트에 노출이라 적혀 있어도 캡처가 없으면 이 대조표에서는 &amp;#x27;확인 보류&amp;#x27;로 표시합니다.&lt;/li&gt;&lt;li&gt;확인 요청은 키워드·날짜 단위로 적어 답을 받습니다. 계약상 노출 인정과 AS 해당 여부는 대조표가 아니라 계약서의 판정 기기·1페이지 확인 범위·예외 조건으로 판단합니다.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;일일 보고의 검색 캡처와 관리 시트가 다르면, 어느 쪽이 맞는지 정하기 전에 같은 키워드·같은 관측일·같은 계약 판정 조건으로 두 자료를 나란히 놓고 대조하세요. 이 글은 병원마케팅 보고를 받는 원장님·실장님이 자료 누락·기록 불일치·조건 불일치를 나눠 확인 요청을 보낼 수 있도록 &lt;strong&gt;검색 캡처·관리 시트 대조표&lt;/strong&gt;와 &lt;strong&gt;증빙 누락·기록 불일치 확인 요청표&lt;/strong&gt;를 제공합니다.&lt;/p&gt;
+&lt;p&gt;다른 이유를 확인하기 전에는 노출 여부를 확정하지 마세요.&lt;/p&gt;
+&lt;h2 id=&quot;1&quot;&gt;1. 일일 보고에서 받는 두 자료는 역할이 다릅니다&lt;/h2&gt;
+&lt;p&gt;라이징힐즈 &lt;a href=&quot;https://www.risinghills.co.kr/services/medical/&quot;&gt;병의원 마케팅 서비스&lt;/a&gt; 기준으로 RISING MEDICAL SEARCH 30의 보고는 두 가지로 이뤄집니다. 노출 여부를 매일 확인해 &lt;strong&gt;캡처로 보고&lt;/strong&gt;하고, 키워드별 노출 일자와 순위를 &lt;strong&gt;관리 기록표(관리 시트)&lt;/strong&gt;에 기록합니다. 노출을 확인하는 기기(PC·모바일), &#x27;1페이지&#x27;의 구체적인 확인 범위, 예외 조건은 계약서에 적습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;검색 캡처&lt;/strong&gt;: 그날, 그 기기에서, 그 키워드로 검색한 화면의 증빙입니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;관리 시트&lt;/strong&gt;: 계약 키워드 전체의 노출 일자와 순위를 날짜순으로 쌓은 누적 기록입니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;시트만 믿으면 증빙 없는 기록을, 캡처만 믿으면 하루의 화면을 전체로 받아들이게 됩니다. &lt;strong&gt;같은 조건으로 대조&lt;/strong&gt;하는 것이 먼저입니다.&lt;/p&gt;
+&lt;h2 id=&quot;2&quot;&gt;2. 대조의 기준 세 가지: 키워드, 관측일, 판정 조건&lt;/h2&gt;
+&lt;p&gt;캡처와 시트를 비교할 때는 아래 세 가지가 같아야 &#x27;같은 것을 비교&#x27;한 것입니다. 다르다는 것이 확인되면 &#x27;조건 불일치&#x27;, 같은지 아직 확인되지 않으면 &#x27;판정 미확인&#x27;으로 적고, 두 경우 모두 확인 상태는 &#x27;보류&#x27;로 둡니다.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;같은 키워드&lt;/strong&gt;: 계약 키워드와 실제 검색어를 그대로 적어 대조하세요. 띄어쓰기나 표기가 다르면 같은 계약 키워드로 인정하는지는 &lt;strong&gt;계약 확인 필요&lt;/strong&gt;로 남기세요.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;같은 관측일&lt;/strong&gt;: 실제 검색·캡처한 날짜를 시트의 관측일과 대조하세요. 보고받은 날짜는 따로 적고, 실제 관측 날짜·시각이 확인되지 않으면 담당자에게 확인을 요청하세요.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;같은 판정 조건&lt;/strong&gt;: 계약서에 적힌 기기(PC·모바일), 네이버 통합검색 1페이지의 확인 범위, 예외 조건입니다. 모바일 캡처를 PC 기준 계약과 비교하거나, 계약서에 없는 영역의 노출을 &#x27;노출&#x27;로 세면 대조가 어긋납니다.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;3&quot;&gt;3. 검색 캡처·관리 시트 대조표&lt;/h2&gt;
+&lt;p&gt;키워드·날짜별로 한 행씩, &lt;strong&gt;다르다고 느낀 날&lt;/strong&gt;부터 적습니다. 예시 행은 설명용이며 실제 병원 자료가 아닙니다.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;계약 키워드&lt;/th&gt;
+&lt;th&gt;관측일(실제 검색일)&lt;/th&gt;
+&lt;th&gt;캡처 유무&lt;/th&gt;
+&lt;th&gt;캡처에 보이는 것(기기·검색어·노출 위치)&lt;/th&gt;
+&lt;th&gt;시트 기록(노출 일자·순위)&lt;/th&gt;
+&lt;th&gt;판정 조건 일치&lt;/th&gt;
+&lt;th&gt;결과&lt;/th&gt;
+&lt;th&gt;확인 상태·비고&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;____년 __월 __일&lt;/td&gt;
+&lt;td&gt;있음 / 없음&lt;/td&gt;
+&lt;td&gt;기기: ___ / 검색어: ___ / 위치: ___&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;일치 / 불일치 / 확인 불가&lt;/td&gt;
+&lt;td&gt;일치 / 자료 누락 / 기록 불일치 / 조건 불일치 / 판정 미확인&lt;/td&gt;
+&lt;td&gt;확인 / 보류(사유: ___)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;____년 __월 __일&lt;/td&gt;
+&lt;td&gt;있음 / 없음&lt;/td&gt;
+&lt;td&gt;기기: ___ / 검색어: ___ / 위치: ___&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;일치 / 불일치 / 확인 불가&lt;/td&gt;
+&lt;td&gt;일치 / 자료 누락 / 기록 불일치 / 조건 불일치 / 판정 미확인&lt;/td&gt;
+&lt;td&gt;확인 / 보류(사유: ___)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(예시) ○○동 피부과&lt;/td&gt;
+&lt;td&gt;12월 3일&lt;/td&gt;
+&lt;td&gt;없음&lt;/td&gt;
+&lt;td&gt;—&lt;/td&gt;
+&lt;td&gt;노출 표시 있음&lt;/td&gt;
+&lt;td&gt;확인 불가&lt;/td&gt;
+&lt;td&gt;자료 누락&lt;/td&gt;
+&lt;td&gt;보류(사유: 그날 관측 결과 설명 요청, 12월 4일 보냄)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(예시) ○○동 피부과&lt;/td&gt;
+&lt;td&gt;12월 4일&lt;/td&gt;
+&lt;td&gt;있음&lt;/td&gt;
+&lt;td&gt;기기: 모바일(계약서는 PC) / 검색어: ○○동 피부과 / 위치: 통합검색 1페이지&lt;/td&gt;
+&lt;td&gt;노출 표시 있음&lt;/td&gt;
+&lt;td&gt;불일치&lt;/td&gt;
+&lt;td&gt;조건 불일치&lt;/td&gt;
+&lt;td&gt;보류(사유: 계약 기기로 재관측 요청. 새 관측일로 기록하며 과거 날짜의 증빙을 대신하지 않음)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&#x27;캡처에 보이는 것&#x27; 칸에는 관측 사실을 적고, 결과는 다섯 가지 중 하나로 고릅니다. 판정 조건이 &#x27;확인 불가&#x27;이고 자료는 있는 행은 &#x27;판정 미확인&#x27;입니다. 보고받은 날짜가 관측일과 다르면 비고에 적습니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;보류와 해제의 원칙&lt;/strong&gt;: 최초 대조에서 불일치하거나 확인할 자료가 부족하면 보류합니다. 답변과 관련 자료를 검토한 뒤 확인 상태와 사유를 갱신합니다. 답변을 받았거나 요청을 종결했다는 사실만으로 과거 관측값이 확인되는 것은 아니며, 과거 증빙이 없으면 그 날짜의 보류는 유지합니다. &lt;strong&gt;이 표의 &#x27;보류&#x27;는 원장님 쪽 검수 상태&lt;/strong&gt;이며, 계약상 노출 인정이나 AS 해당 여부를 정하는 규칙이 아닙니다. 그 판단은 계약 기준으로 따로 합니다.&lt;/p&gt;
+&lt;h2 id=&quot;4&quot;&gt;4. 다른 이유는 세 가지로 나뉩니다&lt;/h2&gt;
+&lt;p&gt;&#x27;결과&#x27; 칸이 &#x27;일치&#x27;도 &#x27;판정 미확인&#x27;도 아니라면 아래 세 가지 중 하나입니다. 각각 요청할 내용이 다릅니다. &#x27;판정 미확인&#x27;은 ③의 마지막 문단처럼 계약 확인을 먼저 요청합니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;① 자료 누락&lt;/strong&gt; — 캡처가 없거나 시트 칸이 비어 있는 경우입니다. 이때 할 일은 &quot;그날 노출을 확인한 결과가 무엇이었는지&quot; 설명을 요청하는 것입니다. &lt;strong&gt;캡처가 없다는 이유만으로 그날 노출이 안 됐다고 확정하지 마세요.&lt;/strong&gt; 캡처 없음은 &#x27;확인할 자료가 없음&#x27;이지 &#x27;노출 실패&#x27;가 아닙니다. 동시에, 시트에 노출이라고 적혀 있어도 캡처가 없으면 이 대조표에서는 확인 보류로 두고, 계약상 노출 인정은 계약 기준으로 확인합니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 기록 불일치&lt;/strong&gt; — 같은 키워드·같은 관측일·같은 계약 판정 조건임을 확인했는데, 캡처와 시트의 내용이 다른 경우입니다. 캡처에는 보이는데 시트에는 누락으로 적혀 있거나, 시트에는 노출인데 캡처에는 보이지 않는 경우가 여기에 들어갑니다. 요청할 것은 &quot;어느 기록이 맞는지, 왜 달랐는지, 시트를 고칠지&quot;입니다. 수정하기로 했다면 수정한 날짜와 이유를 시트에 남겨 달라고 요청하세요. 정정 이력의 제공 여부와 형식은 계약 확인 필요입니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 조건 불일치&lt;/strong&gt; — 캡처는 있지만 계약서의 기기·확인 범위와 다른 조건으로 찍힌 것이 확인된 경우입니다. 이 캡처는 &#x27;다르다&#x27;가 아니라 &#x27;판정 자료로 쓸 수 없다&#x27;로 분류하고, &lt;strong&gt;계약 조건대로 다시 관측한 자료&lt;/strong&gt;를 요청합니다. 다시 관측한 자료는 새 관측일로 기록하며, 과거 날짜의 증빙을 대신하지 않습니다. 검색어 표기만 다르고 같은 계약 키워드로 인정되는지 아직 확인되지 않았다면, 판정 조건은 &#x27;확인 불가&#x27;, 결과는 &#x27;판정 미확인&#x27;, 확인 상태는 &#x27;보류&#x27;, 사유는 &#x27;표기 차이: 계약 확인 필요&#x27;로 적습니다. 계약상 다른 조건임이 확인된 뒤에 조건 불일치로 바꾸고 재관측을 요청합니다.&lt;/p&gt;
+&lt;p&gt;셋을 섞어 말하면 대행사도 무엇을 고쳐야 하는지 알 수 없습니다.&lt;/p&gt;
+&lt;h2 id=&quot;5&quot;&gt;5. 증빙 누락·기록 불일치 확인 요청표&lt;/h2&gt;
+&lt;p&gt;대조표에서 &#x27;일치&#x27;가 아닌 행을 아래 표로 옮기면 그대로 확인 요청 문서가 됩니다. 요청과 답은 키워드·날짜 단위로 주고받습니다.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;구분&lt;/th&gt;
+&lt;th&gt;키워드 · 날짜&lt;/th&gt;
+&lt;th&gt;확인 요청 내용&lt;/th&gt;
+&lt;th&gt;대행사 답변(받은 날짜)&lt;/th&gt;
+&lt;th&gt;조치&lt;/th&gt;
+&lt;th&gt;종결 여부&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;자료 누락 / 기록 불일치 / 조건 불일치 / 판정 미확인&lt;/td&gt;
+&lt;td&gt;___ · ____년 __월 __일&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;___ (__월 __일)&lt;/td&gt;
+&lt;td&gt;설명 수용 / 시트 정정 / 재관측 / AS 해당 여부 계약 확인&lt;/td&gt;
+&lt;td&gt;종결 / 진행 중&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;자료 누락 / 기록 불일치 / 조건 불일치 / 판정 미확인&lt;/td&gt;
+&lt;td&gt;___ · ____년 __월 __일&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;___ (__월 __일)&lt;/td&gt;
+&lt;td&gt;설명 수용 / 시트 정정 / 재관측 / AS 해당 여부 계약 확인&lt;/td&gt;
+&lt;td&gt;종결 / 진행 중&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(예시) 기록 불일치&lt;/td&gt;
+&lt;td&gt;○○동 임플란트 · 12월 5일&lt;/td&gt;
+&lt;td&gt;캡처에는 1페이지 노출이 보이는데 시트는 &#x27;누락&#x27;으로 기록됨. 어느 쪽이 맞는지와 시트 정정 여부&lt;/td&gt;
+&lt;td&gt;(답변 대기)&lt;/td&gt;
+&lt;td&gt;정정 여부 확인 중&lt;/td&gt;
+&lt;td&gt;진행 중&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&#x27;조치&#x27; 칸의 &lt;strong&gt;AS 해당 여부&lt;/strong&gt;는 라이징힐즈 SEARCH 30 기준으로 서비스 안내의 문구 그대로 &quot;계약 키워드별 상위노출 확인일부터 30일 보장 관리, 누락 시 자동 AS&quot;에 따르며, 해당 여부는 계약서에 적힌 판정 기기·1페이지 확인 범위·예외 조건으로 판단합니다. 재작업 외의 처리 방식이나 기한은 서비스 안내에 적혀 있지 않으므로 &lt;strong&gt;계약 확인 필요&lt;/strong&gt;로 두세요. 다른 대행사의 보고라면 그 계약서의 조건으로 같은 표를 쓰면 됩니다.&lt;/p&gt;
+&lt;h3 id=&quot;_1&quot;&gt;기록·확인 방법&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;매일&lt;/strong&gt;: 보고가 오면 캡처와 시트의 같은 날 칸을 봅니다. 다르다고 느낀 행만 대조표에 적습니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;요청 시점&lt;/strong&gt;: 노출 누락이 의심되거나 게시 내용이 확인본과 다르게 보이면 그날 바로 요청합니다. 답변은 받은 날짜와 함께 적고, 시트를 정정했다면 정정 전후 값을 남겨 둡니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;보관&lt;/strong&gt;: 캡처 파일은 &#x27;키워드_날짜_기기&#x27;처럼 이름을 붙여 둡니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;판단 보류 원칙&lt;/strong&gt;: 자료가 없는 항목의 관측값만 비워 두고, 확인 상태에는 &#x27;확인 보류&#x27;와 사유를 적습니다. 이미 있는 시트 기록은 지우지 않고, 정정 전 기록과 사유는 비고에 남깁니다. 빈칸을 추정으로 &#x27;노출&#x27;이나 &#x27;누락&#x27;으로 채우지 않습니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;6&quot;&gt;6. 캡처에서 한 가지 더 볼 것: 노출된 글이 확인한 원고인가&lt;/h2&gt;
+&lt;p&gt;캡처로는 &lt;strong&gt;무엇이 노출됐는지&lt;/strong&gt;(제목과 일부 문구)도 확인할 수 있습니다. 그 제목·문구가 원장님이 확인한 원고와 같은지 보고, 전체 내용의 일치 여부는 실제 게시물과 확인본·심의본을 대조하세요.&lt;/p&gt;
+&lt;p&gt;의료법 제56조 제2항은 의료인등이 하지 못하는 의료광고를 열거하며, 제11호는 제57조에 따른 심의를 받지 않거나 심의받은 내용과 다른 내용의 광고입니다(&lt;a href=&quot;https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;amp;lsJoLnkSeq=1035277943&quot;&gt;제56조&lt;/a&gt;). 제57조 제1항은 법령이 정한 매체에 의료광고를 하려면 미리 제56조 위반 여부에 관한 심의를 받도록 합니다(&lt;a href=&quot;https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1026150155&quot;&gt;제57조&lt;/a&gt;). 라이징힐즈는 원장님 확인을 거친 원고를 만들고, 사전심의 대상 광고는 심의를 받은 내용으로 발행합니다. &lt;strong&gt;원장 확인과 법정 사전심의는 별개&lt;/strong&gt;이므로, 발행 내용이 확인본과 다르게 보이면 노출 여부와 별도로 확인을 요청하세요.&lt;/p&gt;
+&lt;h2 id=&quot;_2&quot;&gt;마무리: 이런 원장님께 맞습니다&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;맞는 분&lt;/strong&gt;: 일일 보고의 캡처와 시트가 어긋나는 날이 있는 병원, 보고를 매일 받지만 무엇을 확인해야 할지 정하지 못한 병원, 다른 대행사의 보고를 계약서와 대조하고 싶은 병원. 키워드 설계부터 콘텐츠 제작·발행, 매일 캡처 보고와 관리 기록까지 한 흐름으로 맡기려는 병원이라면 SEARCH 30의 제공 범위를 검토할 수 있습니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;라이징힐즈가 하는 일&lt;/strong&gt;: RISING MEDICAL SEARCH 30 기준으로 환자 검색 의도 기반 키워드 30개 설계 → 의료법과 의료광고 기준을 지키는 원고를 만들어 원장님 확인 → 채널 배분과 발행(30일 동안 하루 1건, 총 30건) → 노출 여부를 매일 확인해 캡처로 보고하고 키워드별 노출 일자와 순위를 관리 시트에 기록. 판정 기기·1페이지 확인 범위·예외 조건은 계약서에 적습니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;한계&lt;/strong&gt;: 검색 노출을 관리하는 상품이며 문의·예약·매출 수치는 약속하지 않습니다. 대조표는 보고를 읽는 방법이지 노출 결과를 바꾸는 방법이 아니고, 서비스 안내에 없는 AS 처리 방식·기한은 계약 확인이 필요합니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;다음 행동&lt;/strong&gt;: 병원명과 주력 진료과목·지역을 아래 &lt;strong&gt;무료 진단 문의&lt;/strong&gt;로 남겨 주세요. 기존 대행사 보고의 검토와 판정 조건 조율을 상담에서 제공하는지, 어느 범위까지인지는 계약 확인 필요입니다.&lt;/p&gt;
+&lt;p&gt;보고 설계 전체의 흐름은 &lt;a href=&quot;https://www.risinghills.co.kr/insights/medical-marketing-guide/&quot;&gt;병원마케팅 가이드&lt;/a&gt;에 정리해 두었습니다.&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>플레이스 상위노출 무료 진단 후 무엇을 맡길까: 견적 범위 판단표</title>
       <link>https://www.risinghills.co.kr/insights/place-diagnosis-to-scope/</link>
       <guid isPermaLink="true">https://www.risinghills.co.kr/insights/place-diagnosis-to-scope/</guid>
