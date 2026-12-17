@@ -7,6 +7,142 @@
     <description>플레이스·스마트스토어·병의원·GEO 마케팅 실무 칼럼</description>
     <language>ko</language>
     <item>
+      <title>플레이스 일일 순위 보고, 빈칸을 순위 하락으로 읽기 전 나눌 네 가지 관측 상태</title>
+      <link>https://www.risinghills.co.kr/insights/place-daily-report-missing-observations/</link>
+      <guid isPermaLink="true">https://www.risinghills.co.kr/insights/place-daily-report-missing-observations/</guid>
+      <pubDate>Thu, 17 Dec 2026 22:04:00 +0900</pubDate>
+      <category>플레이스 마케팅</category>
+      <description>&lt;p&gt;플레이스 일일 순위 보고의 빈칸이나 &amp;#x27;-&amp;#x27;는 그것만으로 순위 하락이라고 판단할 수 없고, 날짜마다 관측 상태를 먼저 나눠야 합니다. 관측 상태 구분표와 누락 기록 확인표로 7일 리포트를 읽는 기준과 업체에 물을 질문을 정리하세요.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;일일 순위 보고의 칸은 &amp;#x27;순위 확인&amp;#x27;, &amp;#x27;범위 밖&amp;#x27;, &amp;#x27;미측정&amp;#x27;, &amp;#x27;사유 미확인&amp;#x27; 네 가지 관측 상태로 나눠 읽습니다. 빈칸이나 &amp;#x27;-&amp;#x27;만으로는 이 중 무엇인지 알 수 없으므로 사유를 확인하기 전까지 &amp;#x27;사유 미확인&amp;#x27;으로 둡니다.&lt;/li&gt;&lt;li&gt;7일 전체의 상태별 일수를 적고, 비교 조건이 확인된 첫·마지막 순위의 날짜와 값을 함께 봅니다. 비교할 값이 부족하거나 조건이 미확인인 경우, 비교 구간 안에 사유 미확인이 남은 경우에는 변화 판단을 보류합니다.&lt;/li&gt;&lt;li&gt;측정 범위, 빈칸 사유 표기, 측정 조건 기재, 재측정은 서비스 안내에 적혀 있지 않으므로 계약 확인 필요 항목으로 상담에서 먼저 정합니다.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;플레이스 일일 순위 보고에 빈칸이나 &#x27;-&#x27;가 있으면, 그 칸을 순위 하락으로 읽기 전에 날짜마다 관측 상태를 먼저 나눠야 합니다. 이 글은 보고를 받는 사장님이 7일 변화를 바르게 읽고 업체에 정확히 물을 수 있도록 &lt;strong&gt;일일 보고 관측 상태 구분표&lt;/strong&gt;와 &lt;strong&gt;누락 기록·해석 보류 확인표&lt;/strong&gt;를 제공합니다.&lt;/p&gt;
+&lt;h2 id=&quot;1&quot;&gt;1. 일일 순위 보고에서 받는 것&lt;/h2&gt;
+&lt;p&gt;라이징힐즈 &lt;a href=&quot;https://www.risinghills.co.kr/services/place/&quot;&gt;플레이스 관리 서비스&lt;/a&gt; 기준으로 계약 후에는 관리 키워드 순위를 매일 확인해 &lt;strong&gt;일일 순위 보고(날짜별 키워드 순위 기록, 측정일 기준)&lt;/strong&gt;로 받고, 7일마다 &lt;strong&gt;7일 리포트(7일간의 변화, 다음 7일 방향 제안)&lt;/strong&gt;를 받습니다. 순위가 흔들리는 구간도 숨기지 않고 그대로 공유한다는 것이 서비스 안내의 원칙입니다.&lt;/p&gt;
+&lt;p&gt;다만 아래 사항은 서비스 안내에 적혀 있지 않으므로 &lt;strong&gt;계약 확인 필요&lt;/strong&gt; 항목입니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;측정 도구가 몇 위까지 확인하는지(측정 범위)&lt;/li&gt;
+&lt;li&gt;빈칸·&#x27;-&#x27;에 사유를 함께 적어 주는지, 적는다면 어떤 형식인지&lt;/li&gt;
+&lt;li&gt;측정 위치·기기 같은 측정 조건을 보고에 함께 적는지&lt;/li&gt;
+&lt;li&gt;측정하지 못한 날의 재측정 여부와 방식&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;2&quot;&gt;2. 칸 하나를 읽는 네 가지 관측 상태&lt;/h2&gt;
+&lt;p&gt;이 글에서는 보고의 칸을 아래 네 가지 이름으로 나눕니다. 표·요약·질문 모두 같은 이름과 같은 처리를 씁니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;순위 확인&lt;/strong&gt;: 그날 측정해서 순위 숫자가 나온 칸입니다. 비교 조건을 확인한 뒤 비교할 값으로 씁니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;범위 밖&lt;/strong&gt;: 그날 측정이 정상적으로 끝났고, 확인한 범위 안에서 매장을 찾지 못했다고 확인된 칸입니다. 숫자로 바꾸지 않고 확인한 범위와 함께 일수만 따로 셉니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;미측정&lt;/strong&gt;: 그날 측정하지 않았거나 측정이 끝나지 않아 결과가 없다고 확인된 칸입니다. 기록이 없다는 사실만으로 미측정으로 정하지 않으며, 순위 판단 없이 일수만 따로 셉니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;사유 미확인&lt;/strong&gt;: 빈칸이나 &#x27;-&#x27;의 당일 결과를 순위 확인·범위 밖·미측정 중 하나로 확인하지 못한 칸입니다. 답변을 받아도 분류 근거가 부족하면 이 상태를 유지하고, 해당 날짜의 해석을 보류합니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;같은 &#x27;-&#x27;라도 범위 밖은 &#x27;확인한 범위 안에서 찾지 못했다&#x27;는 관측이고, 미측정은 &#x27;그날의 결과가 없음이 확인됐다&#x27;는 뜻입니다. 사유가 확인돼 범위 밖이나 미측정이 되더라도 없던 순위 숫자가 생기는 것은 아닙니다.&lt;/p&gt;
+&lt;h2 id=&quot;3&quot;&gt;3. 관측 상태 구분표: 보고 값을 그대로 옮기고 상태를 붙이기&lt;/h2&gt;
+&lt;p&gt;일일 보고를 받으면 아래 표에 키워드별로 하루 한 행씩 옮겨 적으세요. 핵심은 &lt;strong&gt;보고에 적힌 값을 바꾸지 않고 그대로 옮긴 뒤, 옆 칸에 관측 상태를 붙이는 것&lt;/strong&gt;입니다. 두 표는 사장님이 받은 보고를 정리하는 양식이며, 업체가 같은 양식으로 제공하는지는 계약 확인 필요입니다.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;보고 대상일&lt;/th&gt;
+&lt;th&gt;키워드&lt;/th&gt;
+&lt;th&gt;보고 값(그대로)&lt;/th&gt;
+&lt;th&gt;관측 상태&lt;/th&gt;
+&lt;th&gt;상태 근거&lt;/th&gt;
+&lt;th&gt;7일 읽기에 쓰는 방식&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;(예시) 1일차&lt;/td&gt;
+&lt;td&gt;지역+업종&lt;/td&gt;
+&lt;td&gt;___위(받은 숫자 기입)&lt;/td&gt;
+&lt;td&gt;순위 확인&lt;/td&gt;
+&lt;td&gt;일일 보고&lt;/td&gt;
+&lt;td&gt;비교 조건을 확인한 뒤 비교할 값으로 사용&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(예시) 2일차&lt;/td&gt;
+&lt;td&gt;지역+업종&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;사유 미확인&lt;/td&gt;
+&lt;td&gt;사유 설명 없음&lt;/td&gt;
+&lt;td&gt;해당 날짜 해석 보류, 확인표로 질문&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(예시) 3일차&lt;/td&gt;
+&lt;td&gt;지역+업종&lt;/td&gt;
+&lt;td&gt;빈칸&lt;/td&gt;
+&lt;td&gt;미측정&lt;/td&gt;
+&lt;td&gt;업체 답변으로 측정하지 않음 확인&lt;/td&gt;
+&lt;td&gt;순위 판단 없이 일수만 셈&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;순위 확인 / 범위 밖 / 미측정 / 사유 미확인&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;예시 행은 분류 방법을 설명하는 양식이며 실제 측정값이나 업체의 실제 답변이 아닙니다. 실제 행에는 받은 보고 값과 확인한 답변을 적습니다. 실제 측정일이 보고 대상일과 다르면 &#x27;상태 근거&#x27; 칸에 따로 적습니다.&lt;/p&gt;
+&lt;h2 id=&quot;4-7&quot;&gt;4. 7일 변화를 읽는 순서&lt;/h2&gt;
+&lt;p&gt;7일 리포트를 받았을 때는 아래 순서로 관측값과 판단이 남은 부분을 나눠 읽습니다.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;상태별 일수를 적습니다.&lt;/strong&gt; &quot;7일 중 순위 확인 __일, 범위 밖 __일, 미측정 __일, 사유 미확인 __일.&quot;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;비교 구간을 정합니다.&lt;/strong&gt; 같은 키워드에서 순위가 확인된 날이 2일 이상이면 첫 확인일과 마지막 확인일의 날짜·값을 적고, 두 날을 포함한 기간을 비교 구간으로 둡니다. 0~1일이면 &#x27;비교할 값 부족&#x27;으로 적고 변화 판단을 보류합니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;비교 조건을 확인합니다.&lt;/strong&gt; 숫자가 있어도 검색 영역·측정 조건이 다르거나 같은지 확인되지 않으면 값만 기록하고 비교 판단은 보류합니다. 이때 관측 상태 &#x27;순위 확인&#x27; 자체를 바꾸지는 않습니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;사유 미확인을 처리합니다.&lt;/strong&gt; 비교 구간 안에 사유 미확인이 남아 있으면 그 구간의 변화 판단을 보류합니다. 구간 밖의 사유 미확인일도 해당 날짜의 해석은 보류하고 1번의 일수에 포함합니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;빈칸을 숫자로 채우지 않습니다.&lt;/strong&gt; 직전 날 순위로 채우거나, 범위 밖을 &#x27;확인한 범위의 마지막 순위&#x27;로 바꿔 계산하지 않습니다.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;두 끝값의 차이를 넓히지 않습니다.&lt;/strong&gt; 첫 값과 마지막 값의 차이를 7일 전체의 개선이나 계속된 상승으로 확대하지 않습니다. 숫자가 있는 날만의 평균을 낼 때도 그 평균을 전체 기간의 결과처럼 읽지 않도록 1번의 일수를 함께 적습니다.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;3번처럼 조건을 확인하는 이유가 있습니다. 네이버는 플레이스 업체 검색 순위에 검색어와 업체 정보의 연관성, 정보의 충실성 등이 함께 고려된다고 안내합니다(&lt;a href=&quot;https://help.naver.com/service/30026/contents/23472?lang=ko&amp;amp;osType=COMMONOS&quot;&gt;순위 알고리즘 안내&lt;/a&gt;). 이를 참고해 이 글에서는 날짜별 값을 비교할 때 측정 조건이 같았는지도 확인하도록 권합니다. 측정 조건을 보고에 적어 주는지는 1절대로 계약 확인 필요 항목입니다.&lt;/p&gt;
+&lt;h2 id=&quot;5&quot;&gt;5. 누락 기록·해석 보류 확인표: 사유를 날짜 단위로 묻기&lt;/h2&gt;
+&lt;p&gt;&#x27;사유 미확인&#x27;으로 둔 칸은 아래 표로 정리해 날짜·키워드 단위로 질문합니다. &quot;요즘 빈칸이 많던데요&quot;보다 &quot;○월 ○일 &#x27;지역+업종&#x27;의 &#x27;-&#x27;는 범위 밖인가요, 미측정인가요&quot;가 답을 받기 쉽습니다.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;보고 대상일·키워드&lt;/th&gt;
+&lt;th&gt;보고 값&lt;/th&gt;
+&lt;th&gt;물어볼 질문&lt;/th&gt;
+&lt;th&gt;업체 답변&lt;/th&gt;
+&lt;th&gt;답변 후 관측 상태&lt;/th&gt;
+&lt;th&gt;7일 리포트 읽기&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;(예시) 2일차·지역+업종&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;td&gt;측정은 정상적으로 끝났나요? 몇 위까지 확인했으며, 그 범위에서 찾지 못한 것인가요?&lt;/td&gt;
+&lt;td&gt;(받은 답변 기입)&lt;/td&gt;
+&lt;td&gt;순위 확인 / 범위 밖 / 미측정 / 사유 미확인&lt;/td&gt;
+&lt;td&gt;상태에 따라 2절 처리&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(예시) 5일차·지역+업종&lt;/td&gt;
+&lt;td&gt;빈칸&lt;/td&gt;
+&lt;td&gt;이 날 측정을 했나요? 했다면 그날 결과 기록이 있나요?&lt;/td&gt;
+&lt;td&gt;답변 대기&lt;/td&gt;
+&lt;td&gt;사유 미확인&lt;/td&gt;
+&lt;td&gt;해당 날짜 해석 보류. 비교 구간 안이면 구간의 변화 판단도 보류&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;td&gt;순위 확인 / 범위 밖 / 미측정 / 사유 미확인&lt;/td&gt;
+&lt;td&gt;___&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;상태는 그날의 측정 여부와 결과를 확인할 수 있는 기록이나 구체적인 답변을 근거로 바꿉니다. 답변이 모호하면 사유 미확인을 유지합니다. 측정 오류나 수집 실패라는 설명만 받았다면 범위 밖으로 바꾸지 않습니다. 그날 결과가 없다는 기록이나 구체적인 답변이 있으면 미측정으로, 없으면 사유 미확인을 유지합니다. 뒤늦게 받은 당일 기록과 나중에 새로 측정한 값은 구분하며, 새 측정값으로 과거 빈칸을 채우지 않습니다. 상태를 바꿀 때는 3절 구분표의 같은 행도 함께 고칩니다.&lt;/p&gt;
+&lt;h2 id=&quot;6-&quot;&gt;6. 공개 기록에서 &#x27;-&#x27;를 남기는 방식&lt;/h2&gt;
+&lt;p&gt;라이징힐즈 &lt;a href=&quot;https://www.risinghills.co.kr/cases/&quot;&gt;관리 사례&lt;/a&gt;에 공개된 &#x27;맛집&#x27; 키워드 기록(매장명·지역 비공개, 순위 확인 도구의 일자별 측정값, 2026년 11월 9일~12월 8일)에는 11월 9~11일 사흘이 &#x27;-&#x27;로 남아 있습니다. 사례 페이지는 이 칸을 &#x27;그날 순위가 확인되지 않은 칸&#x27;이라고 설명하고, 순위로 바꾸지 않았습니다.&lt;/p&gt;
+&lt;p&gt;이 글의 기준으로 보면 이 기록의 30일은 순위 확인 27일과 사유 미확인 3일로 나뉩니다. 사흘의 &#x27;-&#x27;는 숫자로 바꾸지 않고 그대로 남깁니다. 첫 순위 확인일인 11월 12일 209위와 마지막 날인 12월 8일 2위는 날짜와 함께 기록하되, 미확인 사흘의 순위를 추정하지 않습니다. 측정 시각·기기·위치와 구체적인 작업 내역·변동 원인은 공개 자료에서 확인되지 않습니다. 따라서 4절 3번 기준으로는 값만 기록하고 비교 판단은 보류하는 경우에 해당합니다. 공개된 숫자의 차이를 확인하는 데 그치며, 같은 조건에서의 개선이나 관리 효과로 확정하지 않습니다. 측정 당시의 기록으로 현재 순위나 다른 매장의 같은 결과를 뜻하지 않습니다.&lt;/p&gt;
+&lt;h2 id=&quot;_1&quot;&gt;마무리: 이런 사장님께 맞습니다&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;맞는 분&lt;/strong&gt;: 일일 순위 보고를 받고 있지만 빈칸이 나올 때마다 불안한 사장님, 7일 리포트의 변화를 스스로 확인하고 연장 여부를 정하고 싶은 사장님, 여러 업체의 보고 방식을 같은 기준으로 대조하고 싶은 사장님.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;라이징힐즈가 하는 일&lt;/strong&gt;: 무료 진단(관리할 만한 키워드, 키워드별 현재 순위, 경쟁 상황) → 7일 단위 관리 → 정비 목록, 일일 순위 보고(측정일 기준), 7일 리포트 제공. 측정 범위, 빈칸 사유 표기, 측정 조건 기재, 재측정은 계약 확인 필요 항목으로 상담에서 먼저 정합니다.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;한계&lt;/strong&gt;: 순위는 업종·지역·경쟁 상황에 따라 다르게 움직이고, 같은 작업이 모든 매장에 같은 결과를 내지 않습니다. 특정 순위를 보장하지 않습니다. 상담에서 정한 범위의 유입 작업에는 리워드 트래픽이 포함될 수 있으며, 네이버는 리워드앱 등을 통한 비정상적인 접근을 무효 처리하거나 제재할 수 있다고 공지하고 있습니다(&lt;a href=&quot;https://new.smartplace.naver.com/notices/917&quot;&gt;공지 917&lt;/a&gt;).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;다음 행동&lt;/strong&gt;: 플레이스명과 전화번호를 아래 &lt;strong&gt;무료 진단 문의&lt;/strong&gt;로 남겨 주세요. 상담에서는 1절의 계약 확인 필요 항목(측정 범위, 빈칸 사유 표기, 측정 조건 기재, 재측정)을 먼저 물어보시면 계약 후 보고를 같은 기준으로 읽을 수 있습니다.&lt;/p&gt;
+&lt;p&gt;더 자세한 점검 순서는 &lt;a href=&quot;https://www.risinghills.co.kr/insights/naver-place-guide/&quot;&gt;플레이스 상위노출 가이드&lt;/a&gt;에 정리해 두었습니다.&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>병원 마케팅 원고 검수, 원장님이 진료 사실과 설명 근거를 확인하는 법</title>
       <link>https://www.risinghills.co.kr/insights/medical-draft-fact-review/</link>
       <guid isPermaLink="true">https://www.risinghills.co.kr/insights/medical-draft-fact-review/</guid>
