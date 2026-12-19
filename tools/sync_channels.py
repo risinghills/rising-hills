@@ -83,6 +83,28 @@ def read_rss(rss):
     return out
 
 
+# 2026-12-19(대표 지시·Codex 승인): 참고 문단이 "(본문 링크)"로 본문 링크를 가리키는 글은,
+# 그 문단에 확인 날짜가 있고 본문에 아래 공식 기관 주소 링크가 1개 이상 있을 때 출처를 인정한다.
+OFFICIAL_HOSTS = {"help.sell.smartstore.naver.com", "smartplace.naver.com", "help.naver.com", "searchad.naver.com",
+                  "support.google.com", "developers.google.com"}
+
+
+def official_host(h):
+    h = (h or "").lower().rstrip(".")
+    return h == "go.kr" or h.endswith(".go.kr") or h in OFFICIAL_HOSTS
+
+
+def body_link_source_ok(raw, k):
+    if k < 0:
+        return False
+    end = raw.find("</p>", k)
+    para = text_of(raw[k:end if end > k else k + 1500])
+    if "본문 링크" not in para or not re.search(r"\d{4}-\d{2}-\d{2}\s*확인", para):
+        return False
+    links = re.findall(r"""href=["'](https://[^"'\s>]+)["']""", raw)
+    return any(official_host(urllib.parse.urlparse(h).hostname) for h in links)
+
+
 def check_public(url, staff):
     """직원 글 공개 화면 재검증. (통과여부, 사유) — 읽기 실패는 (None, 사유)."""
     try:
@@ -114,7 +136,8 @@ def check_public(url, staff):
     k = raw.rfind("참고:")
     blog_host = urllib.parse.urlparse(url).hostname or ""
     srcs = [h for h in re.findall(r'href="(https://[^"]+)"', raw[k:k + 3000])] if k >= 0 else []
-    if not [h for h in srcs if (urllib.parse.urlparse(h).hostname or "") not in (blog_host,) and not (urllib.parse.urlparse(h).hostname or "").endswith("tistory.com")]:
+    if not [h for h in srcs if (urllib.parse.urlparse(h).hostname or "") not in (blog_host,) and not (urllib.parse.urlparse(h).hostname or "").endswith("tistory.com")] \
+            and not body_link_source_ok(raw, k):
         reasons.append("공식 출처 링크 없음")
     if FORBIDDEN.search(body):
         reasons.append("금지 표현: " + FORBIDDEN.search(body).group(0))
